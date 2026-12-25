@@ -31,7 +31,9 @@ const slider=(id,min,max,st,v,lab)=>`<label style="display:block"><span>${T(lab)
 // ---- `code` inside text, then the math markup
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 // "2’s complement" and "C++" stay in reading order inside Arabic text
-const T=s=>s.replace(/\d’s(?: complement)?|C\+\+(?=[^`]*(?:`[^`]*`[^`]*)*$)/g,'<bdi dir="ltr">$&</bdi>').split(/(`[^`]+`)/).map(p=>/^`.+`$/.test(p)?`<code>${esc(p.slice(1,-1))}</code>`:T0(p)).join('');
+// digit groups such as 0001 1000 would otherwise show last group first
+const groups=s=>s.split(/(\$[^$]+\$|<[^>]*>)/).map((x,i)=>i%2?x:x.replace(/\b[0-9A-F]*\d[0-9A-F]*(?: [0-9A-F]+\b)+/g,'<bdi dir="ltr">$&</bdi>')).join('');
+const T=s=>s.replace(/\d’s(?: complement)?|C\+\+(?=[^`]*(?:`[^`]*`[^`]*)*$)/g,'<bdi dir="ltr">$&</bdi>').split(/(`[^`]+`)/).map(p=>/^`.+`$/.test(p)?`<code>${esc(p.slice(1,-1))}</code>`:T0(groups(p))).join('');
 // exam-ready wording: D for English definitions, DA for Arabic ones
 const D=s=>`<div class="def" dir="ltr"><b>احفظها بالإنكليزي</b>${s}</div>`;
 const DA=s=>`<div class="def" style="text-align:right"><b>احفظها للامتحان</b>${s}</div>`;
