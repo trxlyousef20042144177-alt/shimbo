@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمن البيانات ويا شمبو</title>
+<meta name="claude:search" content="Interactive Arabic (Iraqi dialect) study lessons for three Data Security lectures: why data matters, the CIA triad, personal and sensitive data, data lifecycle, DIKW pyramid, security controls and basic cryptography. The student goes through small bites with a cartoon chimp, plays with simulations and sorting games, and takes a quiz. Yellow banana look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffd02e,#3a2a06);--sun2:light-dark(#ffe27a,#4a370c);--bg:light-dark(#fff,#17120c);--card:light-dark(#fff6d6,#261d10);--ink:light-dark(#2a1608,#fff1cf);--soft:light-dark(#6b4a2c,#d3b98c);--line:light-dark(#2a1608,#8a6a3a);--leaf:light-dark(#1f7a3d,#5fd083);--leafbg:light-dark(#d5f2d6,#173620);--red:light-dark(#d62f1f,#ff8a75);--redbg:light-dark(#ffdcd5,#45190f);--btn:light-dark(#2a1608,#ffd02e);--btnink:light-dark(#ffe27a,#2a1608);--blue:light-dark(#1b5fc1,#86b8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Lalezar,Cairo,"Segoe UI",Tahoma,sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{text-wrap:balance;font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(30px,5vw,42px)}h3{font-size:24px}
+p{margin:0 0 12px;max-width:68ch}button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+button{cursor:pointer;min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:6px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--sun);}
+input[type=text]{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 12px;direction:ltr;text-align:left;font-size:18px;width:100%}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);direction:ltr;margin:0}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:var(--sun);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:3px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+header a{color:inherit;text-decoration:none;font:400 24px Lalezar,Cairo,sans-serif;display:flex;align-items:center;gap:8px;min-height:44px}
+.ban{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}
+svg.i{width:30px;height:30px;flex:none}
+.hero{background:var(--sun);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;padding-top:28px}
+.hero p{font-size:19px;margin-top:12px}.hero .tx{padding-bottom:36px;align-self:center}.hero svg.sc{width:100%;display:block}
+.lecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:32px}
+.lecs a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;color:inherit;text-decoration:none}
+.lecs a:hover{background:var(--sun2)}.lecs .n{font:400 64px/1 Lalezar,Cairo,sans-serif;color:var(--red);width:56px;text-align:center}
+.lecs p{margin:4px 0 8px;color:var(--soft)}
+.bar{height:12px;border:2px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 3px}.chips button{flex:none;width:44px;padding:0;border-radius:50%}
+.chips .done{background:var(--leafbg);border-color:var(--leaf)}.chips .on{background:var(--btn);color:var(--btnink)}
+.en{direction:ltr;unicode-bidi:isolate;color:var(--soft);font-weight:700;display:block;text-align:right}
+.say{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin:18px 0}
+.say svg{width:110px}.say>div{background:var(--sun2);border-radius:22px;padding:16px 20px;position:relative;font-size:19px}
+.say>div:before{content:"";position:absolute;inset-inline-start:-13px;top:50%;border:8px solid transparent;border-inline-end-color:var(--sun2);border-inline-start:0;margin-top:-8px;border-inline-end-width:14px}
+.say p{margin:0}
+.play{border:3px solid var(--line);border-radius:24px;padding:20px;background:var(--card)}
+.play>svg,.play .pl svg{width:100%;max-width:560px;display:block;margin:auto;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.out{font-size:20px;font-weight:700;text-align:center;margin:10px auto;min-height:1.7em}
+.big{font-size:clamp(25px,6.6vw,40px);overflow-x:auto;overflow-y:hidden;padding-block:4px;direction:ltr;text-align:center}
+.more{margin:18px 0;line-height:2.1}.sum{background:var(--leafbg);border-radius:16px;padding:12px 18px;font-weight:700;margin:18px 0}
+.q{margin:26px 0;border-top:3px dashed var(--line);padding-top:20px}.q .o{display:grid;gap:10px;margin-top:12px}.q .o button{text-align:start;padding:10px 16px;font-size:18px}
+.good{background:var(--leafbg)!important;border-color:var(--leaf)!important;opacity:1!important}.bad{background:var(--redbg)!important;border-color:var(--red)!important;opacity:1!important}
+.fb{border-radius:14px;padding:10px 16px;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:10px 0 48px}.nav button{min-height:52px;font-size:18px;padding-inline:24px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math",Cambria,"STIX Two Math","Times New Roman",serif;font-size:1.12em;line-height:1.35;white-space:nowrap;vertical-align:middle}
+.m sup,.m sub{font-size:.72em;line-height:0}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr>span{padding:1px 4px}.fr>span:first-child{border-bottom:1.5px solid}
+.rt{border-top:1.5px solid;padding:1px 3px 0;margin-inline-start:-1px}.li{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:5px}.li small{font-size:.65em}
+.scroll{overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.st{list-style:none;margin:0;padding:0}.st li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.st b{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center}
+.st .scroll{direction:ltr;text-align:left;font-size:20px}.st p{margin:0;color:var(--soft)}
+.ask{direction:ltr;text-align:center;font-size:24px;margin:10px 0}
+.pv{display:flex;direction:ltr;justify-content:center;gap:8px;flex-wrap:wrap}.pv>div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;min-width:66px}
+.pv small{display:block;color:var(--soft);font-size:14px}.pv strong{font-size:32px;line-height:1.2;display:block}
+.bulb{border-radius:50%!important;width:64px;height:64px;padding:0;font-size:19px}.bulb.on{background:#ffd02e;color:#2a1608;box-shadow:0 0 0 6px var(--sun2)}
+.bulbs{display:flex;direction:ltr;gap:14px;justify-content:center;flex-wrap:wrap;padding:12px 0}.bulbs div{text-align:center;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tiles button{height:100%;padding:10px}
+.hw{display:grid;gap:14px}.hw>div{border-bottom:2px dashed var(--line);padding-bottom:14px}.hw .in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:8px}
+.bans{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:60px}
+svg text{font-family:Cairo,Tahoma,sans-serif;fill:var(--ink)}
+@media(max-width:640px){.bulbs{gap:8px;flex-wrap:nowrap}.bulb{width:52px;height:52px}.hero .wrap,.lecs{grid-template-columns:minmax(0,1fr)}.hero .tx{padding-bottom:0}.say{grid-template-columns:70px minmax(0,1fr);gap:14px}.say svg{width:70px}.say>div{font-size:17px;padding:12px 14px}.play{padding:14px 10px}.hw .in{grid-template-columns:1fr 1fr}.hw .in input{grid-column:1/-1}.ask{font-size:19px}.st .scroll{font-size:18px}.nav button{padding-inline:14px}}
+@keyframes hop{50%{transform:translateY(-8px)}}.hop{animation:hop .5s 2}
+@keyframes sway{50%{transform:rotate(4deg)}}.sway{animation:sway 4s ease-in-out infinite;transform-origin:50% 0;transform-box:fill-box}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.name{display:inline-block;background:var(--btn);color:var(--btnink);border-radius:14px;padding:4px 18px;margin-bottom:14px;font:400 28px/1.5 Lalezar,Cairo,sans-serif}.ttl{line-height:1.15}.by{display:block;font:700 15px/1.3 Cairo,Tahoma,sans-serif}body:has(#home:not([hidden])) .by{display:none}
+.lecs{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important}.msg{overflow-wrap:anywhere;text-align:left}.dh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}.dh>div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 6px}.dh p{margin:4px 0}
+.def{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px;line-height:1.6;text-align:left}.def b:first-child{display:block;direction:rtl;text-align:right;color:var(--red)}
+.rec{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 16px;margin:12px auto;max-width:620px}.rec>div:not(.big){display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 0}.rec>div+div{border-top:1px dashed var(--line)}.rec span{color:var(--soft)}.rec code{overflow-wrap:anywhere;font-size:15px;text-align:left}mark{background:#ffd02e;color:#2a1608}
+.portal{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:3px solid;border-radius:14px;padding:12px 18px;font-size:20px}.srv{display:flex;justify-content:center;gap:12px;margin:16px 0}.srv button{flex:0 1 130px;padding:10px;line-height:1.4}.srv svg{width:100%;max-width:80px;display:block;margin:auto}
+</style></head><body>
+<header><div class="wrap"><a href="#home"><span id="ha" style="width:42px;display:block;line-height:0"></span><span class="ttl">أمن البيانات ويا شمبو<small class="by">محمد باقر الكعبي</small></span></a><div class="ban" title="موز جمعته من الأجوبة الصحيحة"><span id="ban">0</span><span id="hb" style="line-height:0"></span></div></div></header>
+<main id="home"><div class="hero"><div class="wrap"><div class="tx"><div class="name">محمد باقر الكعبي</div><h1>أمن البيانات، لقمة لقمة</h1><p>شمبو عنده صندوق موز ويريد يحميه. إنت وياه تتعلمون شلون نحمي البيانات بنفس الطريقة. كل لقمة بيها فكرة وحدة، شي تلعب بيه، وسؤال. كل جواب صح بموزة.</p></div><svg class="sc" viewBox="0 0 520 400" aria-hidden="true"><circle cx="280" cy="210" r="190" fill="#fff0a8" opacity=".55"/><path d="M0 400V330q80-40 170-14t190-10 160 10v84z" fill="#1f7a3d"/><path d="M0 60Q250 0 520 64v26Q250 28 0 88z" fill="#7a4a24" stroke="#2a1608" stroke-width="4"/>
+<g fill="#2f9a50" stroke="#2a1608" stroke-width="3"><path d="M20 70q-10 70 30 100 30-50-6-104z"/><path d="M60 62q10 66 56 80 10-52-34-86z"/><path d="M500 70q-4 74-46 94-18-54 20-98z"/></g>
+<g class="sway"><path d="M410 40v40" stroke="#2a1608" stroke-width="6"/><g transform="translate(396 78)"><path d="M0 0c-2 30 10 46 32 50 5-2 5-7 1-9C18 37 9 22 9 0z" fill="#ffc400" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(414 82)"><path d="M0 0c-2 30 10 46 32 50 5-2 5-7 1-9C18 37 9 22 9 0z" fill="#ffc400" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(424 76) scale(-1 1)"><path d="M0 0c-2 30 10 46 32 50 5-2 5-7 1-9C18 37 9 22 9 0z" fill="#ffc400" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/></g></g>
+<g class="sway"><path d="M196 34q-14 66 22 134" stroke="#2a1608" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M196 34q-14 66 22 134" stroke="#6b3f22" stroke-width="23" fill="none" stroke-linecap="round"/>
+<path d="M312 250q66 6 58-66" stroke="#2a1608" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M312 250q66 6 58-66" stroke="#6b3f22" stroke-width="23" fill="none" stroke-linecap="round"/><g transform="translate(352 118) scale(1.5)"><path d="M0 0c-2 30 10 46 32 50 5-2 5-7 1-9C18 37 9 22 9 0z" fill="#ffc400" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/></g>
+<path d="M228 330q-6 36-34 40M298 330q8 34 36 38" stroke="#2a1608" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M228 330q-6 36-34 40M298 330q8 34 36 38" stroke="#6b3f22" stroke-width="25" fill="none" stroke-linecap="round"/>
+<ellipse cx="263" cy="276" rx="66" ry="78" fill="#6b3f22" stroke="#2a1608" stroke-width="4"/><ellipse cx="263" cy="288" rx="40" ry="52" fill="#f2c491"/><g transform="translate(168 78) scale(1.58)" id="hf"></g></g><g transform="translate(40 288)" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"><path d="M18 14c4-30 22-30 24-4M44 12c6-30 26-26 24 0" fill="#ffc400"/><path d="M0 30 12 8h84l12 22z" fill="#a8642f"/><rect y="30" width="108" height="62" rx="4" fill="#c98243"/><path d="M0 60h108" fill="none"/><path d="M42 42v-8a12 12 0 0124 0v8" fill="none" stroke-width="6"/><rect x="34" y="42" width="40" height="32" rx="5" fill="#ffd02e"/><path d="M54 53v10" stroke-width="6" stroke-linecap="round"/></g></svg></div></div><div class="wrap lecs" id="lecs"></div></main>
+<main id="app" hidden></main>
+<script>
+{
+// d(): the exam-ready English definition, as the slides word it
+const D=s=>`<div class="def" dir="ltr"><b>احفظها بالإنكليزي</b>${s}</div>`;
+const L=[];
+L[0]={id:'lec1',t:'تعريف بمادة أمن البيانات',s:'محاضرة 1',d:'ليش نحمي البيانات، منو يحتاجها، وشيصير إذا عفناها مفتوحة',bites:[
+{t:'شنو هاي المادة؟',en:'Data Security Principles',say:`شمبو عنده صندوق موز. ما يريد أحد <b>يفتحه</b>، ولا <b>يبدّل</b> اللي بيه، ولا <b>يضيع</b>، ولا أحد <b>يستعمله غلط</b>. بدّل كلمة "موز" بكلمة "بيانات"، وهاي هي المادة كلها!`,w:'tiles',a:[
+ ['Unauthorized access','<b>وصول بدون إذن:</b> قرد غريب فتح الصندوق. بالحاسبة: واحد دخل على حسابك وإنت ما سامحله.'],
+ ['Modification','<b>تعديل:</b> أحد شال 10 موزات وحط 3. بالحاسبة: درجتك جانت 85 وصارت 58.'],
+ ['Loss','<b>ضياع:</b> الصندوق طاح بالنهر. بالحاسبة: الهارد احترك وراحت ملفاتك.'],
+ ['Misuse','<b>سوء استخدام:</b> صديقك عنده مفتاح، بس أخذ الموز وباعه. بالحاسبة: موظف عنده صلاحية ويستعمل بياناتك لغير الشغل.']],
+ more:`المادة بيها ثلاث أشياء: أساسيات أمن البيانات، وتطبيقات عملية بأنظمة حقيقية، وهي جزء مهم من قسم الأمن السيبراني.`+D('This course introduces the fundamental concepts and principles for protecting data from unauthorized access, modification, loss, and misuse.'),
+ sum:'نحمي البيانات من أربع أشياء: وصول بدون إذن، تعديل، ضياع، وسوء استخدام.',
+ q:['موظف عنده صلاحية، بس باع أرقام الزبائن. شنو اسم هاي المشكلة؟',['Loss','Misuse','Modification'],1,'البيانات لا ضاعت ولا تغيرت. هو يكدر يشوفها أصلاً، بس استعملها غلط، يعني Misuse.']},
+{t:'ليش ندرس أمن البيانات؟',en:'Why Do We Study Data Security?',say:`شمبو يسأل: "ليش أتعب نفسي؟" الجواب <b>خمس أسباب</b>. دوس على كل واحد.`,w:'tiles',a:[
+ ['Protect Valuable Information','<b>نحمي المعلومات الغالية:</b> بياناتك الشخصية والدراسية وبيانات المؤسسات تبقى بأمان.'],
+ ['Prevent Security Incidents','<b>نمنع المصايب قبل ما تصير:</b> نقلل خطر السرقة والتسريب وسوء الاستخدام.'],
+ ['Meet Legal and Ethical Requirements','<b>القانون والأخلاق:</b> أكو قوانين تحمي البيانات، ولازم نحترم خصوصية الناس.'],
+ ['Build a Strong Cybersecurity Foundation','<b>أساس قوي:</b> مثل أساس البيت. المواضيع الصعبة الجاية تنبني على هاي المادة.'],
+ ['Be Ready for Real-World Challenges','<b>نستعد للواقع:</b> تهديدات حقيقية بالجامعات والشركات والمجتمع.']],
+ more:`انتبه لكلمة وحدة: سلايد هاي المحاضرة كاتب <b>confidentiality, reliability, availability</b>. المحاضرة الثانية تكتب الوسطانية <b>Integrity</b>، وهاي هي الكلمة المعتمدة بـ CIA Triad.`+D('We study Data Security to ensure the confidentiality, reliability, and availability of data in the digital world.'),
+ sum:'خمس أسباب: نحمي الغالي، نمنع الحوادث، نلتزم بالقانون، نبني أساس، ونستعد للواقع.',
+ q:['"نلتزم بقوانين حماية البيانات ونحترم خصوصية المستخدمين". هذا أي سبب؟',['Prevent Security Incidents','Meet Legal and Ethical Requirements','Be Ready for Real-World Challenges'],1,'Legal يعني قانوني و Ethical يعني أخلاقي.']},
+{t:'منو عايش على البيانات؟',en:'The Role of Data in Modern Society',say:`شمبو بدون موز يوكع. والمستشفى <b>بدون بيانات توكع</b>! كل مكان مهم بالمجتمع عنده بيانات يشتغل بيها. احزر البيانات مال منو.`,w:'game',a:['هاي بيانات منو؟',['جامعة','بنك','مستشفى','مؤسسة','حكومة'],[
+ ['سجلات الطلاب والكورسات والدرجات والبحوث',0,'Universities: Manage student records, courses, grades, and research data.'],
+ ['تحويلات فلوس وحسابات زبائن',1,'Banks: Handle financial transactions, customer accounts, and sensitive personal data.'],
+ ['تاريخ المريض والعلاج اللي أخذه',2,'Hospitals: Store patient records, medical histories, and treatment information.'],
+ ['بيانات الموظفين والزبائن وإدارة الشغل',3,'Organizations: Use data to manage business operations, employees, and customers.'],
+ ['معلومات المواطنين والسجلات الوطنية',4,'Governments: Maintain citizen information, public services, and national records.']]],
+ more:`البيانات تساعد بثلاث أشياء: <b>الشغل اليومي</b> (daily operations)، <b>اتخاذ القرار</b> (decision-making)، <b>وتقديم الخدمات</b> (service delivery).`+D('Data drives the work of vital sectors in our society, making its protection and security a critical need.'),
+ sum:'الجامعات والبنوك والمستشفيات والمؤسسات والحكومات كلها تمشي بالبيانات، فلازم نحميها.',
+ q:['البيانات تدعم ثلاث أشياء بالمجتمع. أي وحدة <u>مو</u> منها؟',['Daily operations','Decision-making','Deleting services'],2,'الثالثة الصحيحة هي service delivery، يعني تقديم الخدمات مو حذفها.']},
+{t:'أمن البيانات بيومك',en:'Data Security in Our Daily Life',say:`تكول "أني مو شركة، شعليّ؟" من تكعد الصبح وتفتح موبايلك، <b>إنت تستعمل بيانات حساسة</b>. دوس وشوف وين.`,w:'tiles',a:[
+ ['Online Accounts','<b>حساباتك:</b> الإيميل، السوشيال ميديا، وبوابة الجامعة.'],
+ ['Digital Payments','<b>الدفع الإلكتروني:</b> البنك، تحويل الفلوس، والتسوق أونلاين.'],
+ ['Health Services','<b>الصحة:</b> سجلك الطبي، المواعيد، والمعلومات الصحية.'],
+ ['Cloud Storage','<b>التخزين السحابي:</b> تخزن وتشارك واجبات وصور ومستندات.'],
+ ['Smart Devices','<b>الأجهزة الذكية:</b> كاميرات البيت والتلفزيون الذكي و IoT. هاي <u>تجمع</u> بياناتك وتستعملها.']],
+ more:`نحميها حتى تبقى ثلاث أشياء بأمان: <b>حياتك الشخصية، فلوسك، وهويتك</b>.`+D('Data security is not only for organizations, but also for our everyday activities and personal information.'),
+ sum:'أمن البيانات مو بس للشركات. هو لحسابك وفلوسك وصحتك وملفاتك وبيتك.',
+ q:['كاميرا البيت المربوطة بالنت من أي نوع؟',['Smart Devices','Cloud Storage','Digital Payments'],0,'أي جهاز بيت متصل ويجمع بيانات هو Smart Device أو IoT.']},
+{t:'شيصير إذا ما حميناها؟',en:'What Happens When Data Is Not Protected?',say:`شمبو نسى يقفل الصندوق... البيانات غير المحمية ممكن <b>تنكشف، تتبدل، تضيع، أو تستعمل غلط</b>. ومنها تطلع خمس مصايب. اعرف المصيبة من القصة.`,w:'game',a:['شنو اسم هاي المصيبة؟',['Identity Theft','Financial Loss','Loss of Privacy','Reputational Damage','Service Disruption'],[
+ ['واحد فتح خط موبايل باسمك وبهويتك',0,'سرقة الهوية: أحد يستعمل معلوماتك الشخصية بشكل غير قانوني.'],
+ ['انسحبت فلوس من بطاقتك وإنت ما تدري',1,'خسارة مالية بسبب احتيال أو عمليات بدون إذن.'],
+ ['صورك الخاصة صارت يشوفها الكل',2,'فقدان الخصوصية: معلومة خاصة صارت عامة.'],
+ ['الناس بعد ما تثق بالبنك لأن تسربت بياناته',3,'ضرر بالسمعة: ضاعت الثقة بالشخص أو المؤسسة.'],
+ ['نظام المستشفى وكف والأطباء ما يكدرون يشتغلون',4,'تعطل الخدمة: أنظمة مهمة توكف عن الشغل.']]],
+ more:D('If data is not properly secured, it can be exposed, modified, lost, or misused. Poor data protection can lead to real and serious consequences for individuals and organizations.'),
+ sum:'خمس نتائج: سرقة هوية، خسارة فلوس، ضياع خصوصية، ضرر سمعة، وتعطل خدمة.',
+ q:['Reputational Damage يعني شنو؟',['ضاعت الفلوس','ضاعت ثقة الناس','وكف السيرفر'],1,'Reputation يعني سمعة. الناس بعد ما تثق بيك.']},
+{t:'أمن البيانات لو الأمن السيبراني؟',en:'Data Security and Cybersecurity',say:`الأمن السيبراني = <b>حارس الغابة كلها</b>: الطرق والأشجار والبيوت. أمن البيانات = <b>حارس صندوق الموز</b> بالذات. والصندوق جوّه الغابة! دوس على كل دائرة.`,w:'rings',a:[
+ ['Cybersecurity','<b>الأوسع.</b> يحمي أنظمة المعلومات والشبكات والأجهزة والبيانات من التهديدات والهجمات. يشمل: أمن الشبكات، أمن الأنظمة والتطبيقات، حماية المستخدمين والوصول، وأمن البيانات.'],
+ ['Data Security','<b>جزء جوّه السيبراني.</b> يركز على البيانات نفسها: نحميها، نحافظ على سريتها، نمنع تغييرها بدون إذن، ونخليها موجودة وقت الحاجة.']],
+ more:D('Data Security is a part of Cybersecurity. Cybersecurity provides a wider protection, while Data Security focuses on protecting the data.'),
+ sum:'أمن البيانات جزء من الأمن السيبراني، مو العكس.',
+ q:['أي جملة صح؟',['Cybersecurity جزء من Data Security','Data Security جزء من Cybersecurity','ثنينهم نفس الشي بالضبط'],1,'السيبراني هو الدائرة الجبيرة، وأمن البيانات جوّاها.']},
+{t:'منو يحتاج أمن البيانات؟',en:'Who Needs Data Security?',say:`الجواب القصير: <b>الكل!</b> أي واحد يسوي بيانات أو يخزنها أو يعالجها أو يستعملها. حتى شمبو. دوس على كل جهة وشوف هي شتريد.`,w:'tiles',a:[
+ ['Educational Institutions','<b>التعليم:</b> تحمي بيانات الطلاب والموظفين والبحوث، وتضمن الدراسة ما توكف.'],
+ ['Companies and Businesses','<b>الشركات:</b> تحمي معلومات الزبائن والشغل، وتحافظ على الثقة والسمعة والالتزام بالقوانين.'],
+ ['Healthcare Organizations','<b>الصحة:</b> تأمّن السجل الطبي الإلكتروني <b>EMR</b>، وتحمي خصوصية المريض وسلامته.'],
+ ['Banks and Financial Sector','<b>البنوك:</b> تحمي البيانات المالية والتحويلات، وتمنع الاحتيال والوصول بدون إذن.'],
+ ['Government Institutions','<b>الحكومة:</b> تحمي بيانات المواطنين والسجلات الوطنية، وتضمن خدمات عامة آمنة وموثوقة.']],
+ more:D('Everyone who creates, stores, processes, or uses data needs data security to keep the data safe, private, and available.'),
+ sum:'الأفراد وكل أنواع المؤسسات تحتاج أمن البيانات.',
+ q:['شنو يعني EMR؟',['Electronic Medical Record','Emergency Money Refund','Email Message Router'],0,'السجل الطبي الإلكتروني، وتحتاجه المستشفيات.']},
+{t:'وين نشوفه بالواقع؟',en:'Real-World Applications',say:`هذا مو كلام كتب. أمن البيانات شغّال <b>هسه</b> بأنظمة تستعملها إنت. اعرف النظام من البيانات اللي يحميها.`,w:'game',a:['أي نظام يحمي هاي البيانات؟',['E-Learning','Online Banking','Healthcare Systems','Cloud Services','Government Services'],[
+ ['درجات الطلاب على LMS وبوابة الجامعة',0,'أنظمة التعليم الإلكتروني تحمي بيانات الطلاب ودرجاتهم وسجلاتهم.'],
+ ['رقم IBAN وبيانات البطاقة',1,'البنك الإلكتروني يأمّن البيانات المالية والتحويلات والحسابات.'],
+ ['نتائج التحليل وسجل المريض',2,'أنظمة الصحة مثل EMR وأنظمة المستشفيات.'],
+ ['ملفاتك على Google Drive و OneDrive و Dropbox',3,'الخدمات السحابية تأمّن التخزين والمشاركة.'],
+ ['الهوية الوطنية والجواز والضريبة',4,'خدمات الحكومة تحمي بيانات المواطن والسجلات الرسمية.']]],
+ more:D('Data security is applied in real systems to protect sensitive information and ensure trusted and continuous services.'),
+ sum:'خمس أنظمة: تعليم إلكتروني، بنك، صحة، سحابة، وحكومة.',
+ q:['Google Drive مثال على شنو؟',['Healthcare Systems','Cloud Services','Government Services'],1,'تخزن وتشارك ملفات على النت، يعني خدمة سحابية.']},
+{t:'خريطة الكورس',en:'Course Description and Expectations',say:`قبل السفر، شمبو يشوف <b>الخريطة</b>: شنو راح ندرس، ليش، وشنو مطلوب منك.`,w:'tiles',a:[
+ ['Course Description','<b>الوصف:</b> مفاهيم ومبادئ وتقنيات أمن البيانات. نحمي البيانات بكل دورة حياتها: <b>التخزين storage، المعالجة processing، والنقل transmission</b>.'],
+ ['Course Objectives','<b>الأهداف:</b><br>1. تفهم أهمية أمن البيانات<br>2. تتعلم المفاهيم والنماذج والتقنيات<br>3. تطبق ضوابط أمنية تحمي البيانات<br>4. تحلل المخاطر المعروفة وطرق تقليلها'],
+ ['Main Topics','<b>المواضيع الخمسة:</b><br>1. أساسيات أمن البيانات<br>2. التهديدات والثغرات والمخاطر (Threats, vulnerabilities, risks)<br>3. التحكم بالوصول والتحقق من الهوية (Access control, authentication)<br>4. تقنيات الحماية مثل التشفير (Encryption)<br>5. النسخ الاحتياطي والاسترجاع وأفضل الممارسات'],
+ ['Course Expectations','<b>المطلوب منك:</b><br>1. تحضر وتشارك<br>2. تكمل المختبرات والواجبات بوقتها<br>3. تستعد للكويزات والامتحان النهائي<br>4. تشتغل لوحدك وويا فريق<br>5. تلتزم بالأمانة العلمية وأخلاق المهنة']],
+ more:D('By the end of this course, you will have the knowledge and practical skills to protect and manage data securely.'),
+ sum:'نحمي البيانات وهي مخزونة، وهي تتعالج، وهي تنتقل.',
+ q:['نحمي البيانات بثلاث حالات. شنو هي؟',['Storage, processing, transmission','Reading, writing, printing','Morning, noon, night'],0,'مخزونة، تتعالج، وتنتقل.']}],
+extra:[
+ ['واحد سوى حساب باسمك وبهويتك حتى ياخذ قرض. شنو هاي؟',['Identity Theft','Service Disruption','Reputational Damage'],0,'استعمل معلوماتك الشخصية بشكل غير قانوني.'],
+ ['أي مجال <b>أوسع</b>؟',['Data Security','Cybersecurity'],1,'السيبراني يشمل الشبكات والأنظمة والأجهزة، والبيانات وحدة منها.'],
+ ['Network security يدخل ضمن شنو؟',['Cybersecurity','Data Security بس','ولا واحد'],0,'أمن الشبكات من الأشياء اللي يشملها السيبراني.'],
+ ['الهارد احترك وراحت ملفاتك وما عندك نسخة. أي خطر من الأربعة؟',['Unauthorized access','Loss','Misuse'],1,'البيانات ضاعت، يعني Loss.']]};
+
+L[1]={id:'lec2',t:'مبادئ أمن البيانات و CIA',s:'محاضرة 2',d:'شنو يعني بيانات، دورة حياتها، وثلاث حراس: السرية والسلامة والتوفر',bites:[
+{t:'شنو هو أمن البيانات؟',en:'What Is Data Security?',say:`حتى تحمي صندوق الموز تحتاج ثلاث أشياء: <b>خطوات</b> تمشي عليها، <b>قوانين</b> تكول منو يفتح، <b>وقفل</b>. أمن البيانات نفس الشي: processes و policies و technologies. هسه إنت الحارس، شتمنع بكل موقف؟`,w:'game',a:['شنو لازم نمنع؟',['وصول بدون إذن','تعديل','ضياع','سوء استخدام'],[
+ ['واحد يجرب باسوردات حتى يدخل حسابك',0,'Prevent unauthorized access'],
+ ['طالب يحاول يبدّل درجته بالنظام',1,'Prevent modification'],
+ ['الكهرباء طفت والملف ما محفوظ بأي نسخة',2,'Prevent data loss'],
+ ['موظف يستعمل أرقام الزبائن حتى يزعجهم',3,'Prevent misuse']]],
+ more:`النتيجة: البيانات تبقى <b>سرية</b> confidential، <b>دقيقة</b> accurate، <b>ومتوفرة</b> available للناس المسموحلهم. وبكلمات أبسط: safe, correct, usable.`+D('Data Security is the set of processes, policies, and technologies used to protect data from unauthorized access, modification, loss, or misuse.'),
+ sum:'أمن البيانات = خطوات وقوانين وتقنيات تخلي البيانات آمنة وصحيحة وتنفع للاستعمال.',
+ q:['كمّل التعريف: Data Security is the set of processes, policies, and ...',['bananas','technologies','passwords'],1,'الثلاثة: processes, policies, technologies. الباسورد بس نوع واحد من التقنيات.']},
+{t:'ليش مهم؟ ست أسباب',en:'Importance of Data Security',say:`البيانات <b>شي غالي</b> (valuable asset)، مثل آخر موزة بالشتا. هاي ست أسباب تخلينا نحرسها.`,w:'tiles',a:[
+ ['Protects Privacy','<b>يحمي الخصوصية:</b> معلوماتك الخاصة تبقى إلك.'],
+ ['Prevents Unauthorized Access','<b>يمنع الغرباء:</b> بس المسموحله يدخل.'],
+ ['Ensures Service Availability','<b>الخدمة موجودة:</b> البيانات والخدمات حاضرة وقت ما تحتاجها.'],
+ ['Supports Legal Compliance','<b>يلتزم بالقانون:</b> المؤسسة تمشي على القوانين واللوائح الأمنية.'],
+ ['Supports Correct Decision-Making','<b>قرار صحيح:</b> إذا البيانات صح، القرار صح. إذا الطبيب عنده تحليل غلط، ينطي علاج غلط!'],
+ ['Maintains Data Accuracy & Reliability','<b>الدقة والموثوقية:</b> البيانات صحيحة ونكدر نعتمد عليها.']],
+ more:D('Data security is essential to protect privacy, keep data accurate and available, and ensure legal and regulatory compliance.'),
+ sum:'خصوصية، منع الغرباء، توفر الخدمة، قانون، قرار صح، ودقة.',
+ q:['ليش دقة البيانات تفيد المدير؟',['حتى يتخذ قرار صحيح','حتى الشاشة تصير أحلى','حتى يحذفها أسرع'],0,'Accuracy و reliability تدعم correct decision-making.']},
+{t:'ثلاث حراس: CIA',en:'The CIA Triad',say:`لا، مو المخابرات! <b>CIA</b> هنا ثلاث حراس واكفين على صندوق الموز. إذا حارس واحد راح يشرب جاي، الصندوق بخطر. طفّي حارس وشوف.`,w:'triad',
+ more:`<b>C</b> = Confidentiality السرية: بس المسموحله يشوف.<br><b>I</b> = Integrity السلامة: البيانات دقيقة وكاملة وما تغيرت.<br><b>A</b> = Availability التوفر: نوصللها وقت الحاجة.<br>نستعمل CIA حتى <b>نصمم ونقيّم</b> ضوابط الحماية.`+D('The CIA Triad (Confidentiality, Integrity, Availability) is the foundation of data security and is used to design and evaluate security controls.'),
+ sum:'C محد يشوف، I محد يبدّل، A دائماً موجود. لازم الثلاثة سوا.',
+ q:['حرف I بـ CIA يعني شنو؟',['Internet','Integrity','Information'],1,'Integrity يعني السلامة: البيانات صحيحة وكاملة وما متغيرة.']},
+{t:'أمثلة من الحياة',en:'Examples of Data Security',say:`خمس أماكن نشوف بيها أمن البيانات. إذا طلب منك الدكتور <b>"انطيني مثال"</b>، جاوب من هنا.`,w:'tiles',a:[
+ ['Education','<b>التعليم:</b> حماية سجلات الطلاب ونتائج الامتحانات.'],
+ ['Banking','<b>البنوك:</b> تأمين حسابات الزبائن وتحويلاتهم.'],
+ ['Healthcare','<b>الصحة:</b> سجلات المرضى تبقى خاصة ودقيقة.'],
+ ['Government','<b>الحكومة:</b> حماية بيانات المواطنين بالأنظمة الرسمية.'],
+ ['Business','<b>الشركات:</b> تأمين بيانات الشركة مثل سجلات الموظفين والسجلات المالية.']],
+ more:D('Data security is used in education, banking, healthcare, government, and business to protect important and sensitive information.'),
+ sum:'تعليم، بنوك، صحة، حكومة، شركات.',
+ q:['سجلات الموظفين والسجلات المالية مثال على أي قطاع؟',['Business','Education','Healthcare'],0,'هاي بيانات شركة، يعني Business.']},
+{t:'شنو يعني بيانات؟',en:'Analog Data and Digital Data',say:`البيانات أي شي <b>يشيل معلومة</b>: كلمة، رقم، صوت، صورة، فيديو. صرخة شمبو بالهوا موجة ناعمة، هاي <b>Analog</b>. إذا سجلها الموبايل تصير درجات وتنكتب 0 و 1، هاي <b>Digital</b>. حرّك وشوف.`,w:'wave',
+ more:`<b>Analog</b> مستمرة وناعمة بدون قطع، مثل <u>زحليقة</u>.<br><b>Digital</b> متقطعة، قطعة قطعة، مثل <u>درج</u>، وتنكتب بـ 0 و 1.`+D('Data is the representation and carrier of information, which can be symbols, words, numbers, voice, images, or videos. Analog data is continuous. Digital data is discrete data represented by binary digits (0 and 1).'),
+ sum:'Analog = مستمر مثل الزحليقة. Digital = متقطع مثل الدرج، 0 و 1.',
+ q:['كلمة discrete تنطبق على أي نوع؟',['Analog','Digital','الثنين'],1,'Discrete يعني متقطع. أما continuous يعني مستمر، وهاي Analog.']},
+{t:'بيانات تعرّفك وبيانات تخصك',en:'Personal Data and PII',say:`نوعين. <b>PII</b> = معلومة تخليني <b>ألكيك</b>: اسمك، هويتك، بصمتك. <b>Personal Privacy Information</b> = معلومة <b>عنك</b>: مرضك، درجاتك، راتبك. صنّفها!`,w:'game',a:['شنو نوعها؟',['PII (تعرّفك)','Privacy Information (عنك)'],[
+ ['الاسم',0,'Name: من أمثلة PII بالسلايد.'],['المعلومات الطبية',1,'Medical information: معلومة عنك.'],['رقم الهوية',0,'ID card number: رقم إلك وحدك.'],
+ ['بصمة الإصبع',0,'Biometric data: محد بالدنيا عنده بصمتك.'],['المعلومات الدراسية',1,'Educational information.'],['تاريخ الميلاد',0,'Date of birth: من أمثلة PII بالسلايد.'],
+ ['المعلومات المالية',1,'Financial information.'],['العنوان',0,'Address: يخليني ألكى مكانك.'],['معلومات الوظيفة',1,'Employment information.']]],
+ more:`معنى "البيانات الشخصية" يختلف من بلد لبلد، بس مبادئ الحماية متشابهة.`+D('Personally Identifiable Information (PII): any information that can be used to identify or locate a person. Personal Privacy Information: other information about an individual (medical, educational, financial, or employment).'),
+ sum:'PII تعرّفك أو تلكيك. Privacy Information باقي المعلومات الخاصة عنك.',
+ q:['أي وحدة PII حسب المحاضرة؟',['Medical information','ID card number','Employment information'],1,'رقم الهوية يحددك إنت بالذات.']},
+{t:'البيانات الحساسة',en:'Sensitive Data (GDPR)',say:`أكو موز عادي، وأكو <b>موز ذهبي</b>. إذا انسرق الذهبي، الضرر جبير. البيانات الحساسة هي الذهبي، تحتاج <b>قفل أقوى</b>. هاي فئاتها السبعة بالسلايد.`,w:'tiles',a:[
+ ['Basic identity information','<b>الهوية الأساسية:</b> الاسم، العنوان، رقم الهوية.'],
+ ['Network data','<b>بيانات الشبكة:</b> الموقع، عنوان IP، الكوكيز، و RFID tags.'],
+ ['Healthcare and genetic data','<b>الصحة والجينات:</b> السجل الطبي وبيانات DNA.'],
+ ['Biometric data','<b>البايومترية:</b> البصمة، قزحية العين، والوجه.'],
+ ['Racial or ethnic data','<b>العرق أو القومية.</b>'],
+ ['Religious / philosophical beliefs','<b>المعتقدات الدينية أو الفلسفية.</b>'],
+ ['Political views','<b>الآراء السياسية أو الانتماءات.</b>']],
+ more:`<b>GDPR</b> = General Data Protection Regulation، قانون الاتحاد الأوروبي لحماية البيانات.<br><b>الحماية الأقوى:</b> وصول مشدد (strict access)، تشفير (encryption)، وتقليل الاستعمال والمشاركة (limited use and sharing).<br><b>للدقة:</b> بنص GDPR نفسه، الاسم و IP بيانات شخصية عادية، مو من "الفئات الخاصة". السلايد حاطهم بالقائمة، فبالامتحان جاوب مثل السلايد.`+D('Sensitive Data is a special category of personal data that is more private and requires a higher level of protection due to the risk of harm if it is exposed or misused.'),
+ sum:'حساسة = إذا انكشفت تضر أكثر، فتحتاج حماية أقوى.',
+ q:['ليش البيانات الحساسة تحتاج حماية أقوى؟',['لأن حجمها جبير','لأن انكشافها يضر الشخص أكثر','لأنها قديمة'],1,'السبب هو risk of harm، يعني خطر الضرر.']},
+{t:'حياة البيانات من الولادة للموت',en:'Data Lifecycle',say:`الموزة تنقطف، تنخزن، تنأكل، نشاركها، نخلي منها للشتا، وآخرها القشر بالزبل. البيانات هم عدها <b>ست مراحل</b>. رتبها إنت!`,w:'cycle',
+ more:`<b>DLM</b> = Data Lifecycle Management: إدارة البيانات وحمايتها <u>بكل</u> المراحل. حتى بالحذف: لازم حذف نهائي، مو بس سلة المهملات.`+D('Data Lifecycle is the sequence of stages that data goes through from its creation (or capture) to its final destruction.'),
+ sum:'Create ثم Store ثم Use ثم Share ثم Archive ثم Destroy.',
+ q:['خلصنا من ملفات قديمة بس القانون يكول احتفظوا بيها. أي مرحلة؟',['Destroy','Archive','Create'],1,'Archive: نحتفظ بيها لمدة طويلة أو لأسباب قانونية.']},
+{t:'هرم الحكمة',en:'DIKW Pyramid',say:`شمبو شاف رقم <b>"0"</b>. صفر شنو؟ ما يعرف! هاي بيانات بس. كل ما نصعد بالهرم <b>نفهم أكثر</b>، لحد ما نعرف <b>شنسوي</b>. صعّده.`,w:'dikw',
+ more:`<b>Information</b> تجاوب 4W: Who منو، What شنو، When شوكت، Where وين.<br>المستويات الأعلى تجاوب <b>How</b> شلون و <b>Why</b> ليش.`+D('The DIKW Pyramid is a model that describes how data is transformed into information, knowledge, and finally wisdom.'),
+ sum:'Data رقم خام، Information رقم وياه معنى، Knowledge فهم، Wisdom قرار.',
+ q:['"The temperature is 0°C" هاي أي مستوى؟',['Data','Information','Wisdom'],1,'الرقم صار وياه سياق: عرفنا هو درجة حرارة. يعني Information.']},
+{t:'أربع أنواع أمن',en:'Types of Security',say:`الناس تخربط بيناتهن وتستعملهن كأنهن نفس الشي، وهذا غلط. تخيلهن <b>سلال وحدة جوّه الثانية</b>. دوس من الجبيرة للصغيرة.`,w:'rings',a:[
+ ['Information Security','<b>المظلة الجبيرة.</b> تحمي المعلومات بكل أشكالها: رقمية ومادية و<u>حتى الورق</u>. تشمل السياسات والناس والعمليات والتقنية.'],
+ ['Cybersecurity','<b>ضد الهجمات الرقمية.</b> يحمي الأنظمة والشبكات والبيانات من malware والاختراق والوصول بدون إذن، بالبيئة الرقمية والأونلاين.'],
+ ['IT Security','<b>أصول التقنية.</b> يحمي الحاسبات والسيرفرات ومراكز البيانات وأنظمة البرامج مال المؤسسة.'],
+ ['Data Security','<b>البيانات نفسها.</b> يحميها بكل دورة حياتها، بضوابط مثل التشفير والتحكم بالوصول والنسخ الاحتياطي.']],
+ more:D('These security types are related but not identical: Information Security is the broadest, while Data Security specifically focuses on protecting data.'),
+ sum:'من الأوسع: Information، Cyber، IT، Data.',
+ q:['ملف ورقي مقفول بدولاب. أي نوع أمن يشمله؟',['Information Security','Cybersecurity','IT Security'],0,'بس Information Security تشمل كل الأشكال، ومن ضمنها الورق.']},
+{t:'الحارس الأول: السرية',en:'Confidentiality',say:`السرية يعني <b>بس المسموحله يشوف</b>. هذا سجل مريض بالمستشفى. بدّل منو يباوع، وشغّل الأقفال، وشوف شيطلعله.`,w:'conf',
+ more:`<b>أربع أدوات:</b><br><b>Access Control</b>: بس المستخدم المخوّل يدخل.<br><b>Encryption</b>: نحول البيانات لشكل ما ينقرا.<br><b>Authentication</b>: نتأكد إنت منو، مثل الباسورد و MFA.<br><b>Data Masking</b>: نخفي الحساس إذا ما نحتاج التفاصيل كلها.<br><b>مثال المحاضرة:</b> بس الكادر الطبي المخوّل يشوف سجل المريض.`+D('Confidentiality is the principle of keeping data private and preventing unauthorized access, disclosure, or use.'),
+ sum:'السرية تمنع الغرباء يشوفون. أدواتها: Access Control, Encryption, Authentication, Data Masking.',
+ q:['تكتب الباسورد وبعدها يجيك كود على الموبايل. هاي شنو؟',['Data Masking','Authentication','Encryption'],1,'MFA يتأكد من هويتك، يعني Authentication.']},
+{t:'الحارس الثاني: السلامة',en:'Integrity',say:`السلامة يعني <b>محد يبدّل بالخفية</b>. الـ Hash بصمة للملف: إذا تغير حرف واحد، البصمة <b>تتغير كلها</b>. جرّب بدّل الدرجة!`,w:'hash',
+ more:`<b>أربع أدوات:</b><br><b>Hashing</b>: بصمة فريدة مثل SHA-256 تكشف التغيير.<br><b>Digital Signatures</b>: تأكد المصدر وإن البيانات ما تغيرت.<br><b>Checksums</b>: رقم محسوب يأكد البيانات كاملة وسليمة.<br><b>Access Control</b>: بس المخوّل يعدل أو يحذف.<br><b>مثال المحاضرة:</b> درجة الطالب ما تتغير بدون إذن، وأي تغيير يتسجل.`+D('Integrity is the principle of ensuring the accuracy, completeness, and consistency of data, and preventing unauthorized modification, deletion, or tampering. Any change must be authorized, traceable, and detectable.'),
+ sum:'السلامة: دقيقة، كاملة، وما تغيرت. وأي تغيير بإذن ونكدر نتتبعه.',
+ q:['شتسوي الـ Hashing؟',['تخفي البيانات عن الناس','تكشف إذا البيانات تغيرت','تسوي نسخة ثانية'],1,'هي بصمة. إذا اختلفت البصمة، يعني الملف تغير.']},
+{t:'الحارس الثالث: التوفر',en:'Availability',say:`شنو فايدة الموز إذا الصندوق ما ينفتح وإنت جوعان؟ التوفر يعني <b>موجود وقت ما تحتاجه</b>. هاي بوابة الجامعة يوم التسجيل. وكّع السيرفرات وشوف!`,w:'avail',
+ more:`<b>أربع أدوات:</b><br><b>Backup and Recovery</b>: نسخ احتياطية منتظمة ونرجعها وقت الحاجة.<br><b>Redundancy</b>: أكثر من سيرفر، حتى ما نعتمد على واحد (single point of failure).<br><b>Protection from Attacks</b>: جدار ناري و IDS/IPS وصد هجمات DDoS.<br><b>Maintenance and Monitoring</b>: صيانة ومراقبة منتظمة حتى يقل التوقف.<br><b>مثال المحاضرة:</b> بوابة الطالب تبقى شغالة للتسجيل وعرض الدرجات بكل وقت.`+D('Availability is the principle of ensuring that data and services are accessible and usable by authorized users when needed.'),
+ sum:'التوفر: شغال ونوصلله وقت الحاجة. أدواته: Backup, Redundancy, Protection, Monitoring.',
+ q:['الجامعة عدها سيرفر واحد بس، وإذا وكع كلشي يوكف. شنو اسم هاي المشكلة؟',['Single point of failure','Data masking','Digital signature'],0,'نقطة فشل وحدة. الحل Redundancy، يعني أكثر من سيرفر.']},
+{t:'أي أداة مال أي حارس؟',en:'Common Controls',say:`هنا أكثر الناس تخربط. كل أداة إلها حارس. اسأل نفسك: هاي <b>تخفي</b>؟ لو <b>تكشف التغيير</b>؟ لو <b>تخلي الشي شغال</b>؟`,w:'game',a:['تفيد منو أول شي؟',['Confidentiality','Integrity','Availability'],[
+ ['Encryption',0,'تخلي البيانات ما تنقرا.'],['Hashing (SHA-256)',1,'بصمة تكشف التغيير.'],['Backup and Recovery',2,'نرجّع البيانات إذا راحت.'],['Data Masking',0,'نخفي الأجزاء الحساسة.'],
+ ['Redundancy',2,'سيرفر ثاني جاهز.'],['Digital Signatures',1,'تأكد المصدر وإن المحتوى ما تغير.'],['Authentication (MFA)',0,'نتأكد من هوية اللي يدخل.'],['Checksums',1,'تأكد البيانات كاملة وسليمة.'],['DDoS mitigation',2,'يخلي الخدمة شغالة وقت الهجوم.']]],
+ more:`<b>انتبه لمصيدة:</b> <b>Access Control</b> موجودة بالمحاضرة عند حارسين. بالسرية تحدد منو <u>يشوف</u>، وبالسلامة تحدد منو <u>يعدل أو يحذف</u>.`,
+ sum:'تخفي = C. تكشف التغيير = I. تخليه شغال = A.',
+ q:['أي أداة مذكورة عند السرية <b>و</b>السلامة؟',['Access Control','Backup','Checksums'],0,'مرة تحدد منو يشوف، ومرة منو يعدل.']},
+{t:'الثلاثة سوا: بوابة الطالب',en:'CIA Triad: University Student Portal',say:`آخر لقمة! بوابة الجامعة تحتاج الحراس الثلاثة سوا. اقرا الموقف وكول <b>منو الحارس المسؤول</b>.`,w:'game',a:['منو المسؤول؟',['Confidentiality','Integrity','Availability'],[
+ ['بس الطالب اللي سجل دخول يشوف درجاته وملفه وأجوره',0,'Privacy: البيانات الشخصية لصاحبها بس.'],
+ ['الدرجات والسجلات ما تتغير بدون إذن',1,'Accuracy: محد يتلاعب بيها.'],
+ ['البوابة شغالة وقت التسجيل، وعدها نسخ احتياطية وسيرفرات بديلة',2,'Accessibility: تبقى أونلاين وقت الحاجة.'],
+ ['طالب فتح حساب طالب ثاني وشاف أجوره',0,'انكسرت السرية.'],['أحد حوّل الدرجة من 58 إلى 85',1,'انكسرت السلامة.'],['الموقع وكع بيوم النتائج',2,'انكسر التوفر.']]],
+ more:`<b>الربط اللي بالسلايد:</b><br>Confidentiality = <b>Privacy</b> الخصوصية<br>Integrity = <b>Accuracy</b> الدقة<br>Availability = <b>Accessibility</b> سهولة الوصول`+D('Confidentiality, Integrity, and Availability work together to protect data and ensure the secure, reliable, and continuous operation of the system.'),
+ sum:'كل حارس يحمي جانب، والثلاثة سوا يحمون النظام كله.',
+ q:['Integrity بمثال البوابة تعني شنو؟',['الدرجات ما تتغير بدون إذن','البوابة تفتح بسرعة','بس الطالب يشوف درجته'],0,'السلامة = Accuracy، يعني الدرجات تبقى صحيحة.']}],
+extra:[
+ ['شنو أول مرحلة بدورة حياة البيانات؟',['Store','Create (Capture)','Use'],1,'لازم تنولد البيانات أول شي، وبعدها تنخزن.'],
+ ['"You should wear a jacket" أي مستوى بـ DIKW؟',['Knowledge','Information','Wisdom'],2,'صار قرار، يعني Wisdom.'],
+ ['أي نوع أمن هو <b>الأوسع</b>؟',['Data Security','IT Security','Information Security'],2,'المظلة اللي تغطي كل أشكال المعلومات.'],
+ ['رقم البطاقة يطلع هيچ: **** **** **** 1234. شنو هاي؟',['Data Masking','Hashing','Backup'],0,'خفينا الجزء الحساس لأن ما نحتاجه كله.'],
+ ['شنو يعني DLM؟',['Data Lifecycle Management','Digital Lock Machine','Data Loss Method'],0,'إدارة البيانات وحمايتها بكل مراحل حياتها.'],
+ ['قزحية العين والبصمة من أي فئة؟',['Network data','Biometric data','Political views'],1,'قياسات من جسم الإنسان.']]};
+
+L[2]={id:'lec3',t:'أساسيات التشفير',s:'محاضرة 3',d:'نكتب رسايل محد يفهمها، ونتعرف على المفاتيح والبصمة والتوقيع',bites:[
+{t:'شنو هو التشفير؟',en:'What is Cryptography?',say:`شمبو يريد يكول لصديقه وين خبّى الموز، بس القرود تتسمع! فيكتب الرسالة <b>بلغة سرية</b> ما يفهمها إلا صديقه. هذا هو التشفير، ويستعمل <b>الرياضيات</b>. وينطينا أربع هدايا:`,w:'tiles',a:[
+ ['Confidentiality','<b>السرية:</b> محد يقرا الرسالة غير صديقك.'],
+ ['Integrity','<b>السلامة:</b> إذا أحد بدّل بالرسالة، نعرف.'],
+ ['Authentication','<b>التحقق من الهوية:</b> نتأكد الرسالة من شمبو فعلاً، مو من قرد يقلده.'],
+ ['Non-repudiation','<b>عدم الإنكار:</b> شمبو دزها وما يكدر بعدين يكول "مو أني!"']],
+ more:`<b>انتبه:</b> التشفير <u>جزء</u> من الأمن، بس مو كل الأمن. قفل قوي ما يفيد إذا عفت الشباك مفتوح!`+D('Cryptography is the practice of securing information and communication using coded algorithms and mathematical principles to prevent unauthorized access, ensuring confidentiality, integrity, authentication, and non-repudiation. Cryptography is part of, but not equal to, security.'),
+ sum:'التشفير طريقة رياضية تحمي المعلومات، وتنطينا سرية وسلامة وتحقق هوية وعدم إنكار.',
+ q:['شنو يعني Non-repudiation؟',['المرسل ما يكدر ينكر إنه دز الرسالة','الرسالة ما تنحذف','محد يقرا الرسالة'],0,'Repudiation يعني إنكار، و Non يعني ماكو. فيعني ماكو إنكار.']},
+{t:'ليش التشفير مهم؟',en:'Why Cryptography is Important?',say:`كل يوم تستعمل التشفير وإنت ما تدري! من تفتح البنك، من تدز رسالة، من تكتب باسورد. ثلاث أسباب، وياهن قصة من الحرب.`,w:'tiles',a:[
+ ['Protects sensitive data','<b>يحمي البيانات الحساسة:</b> مثل رقم بطاقتك وسجلك الطبي.'],
+ ['Ensures secure communication','<b>يأمّن التواصل:</b> الرسالة تمشي بالنت ومحد يفهمها بالطريق.'],
+ ['Used in many daily systems','<b>موجود بأنظمة يومية:</b> البنك، العملات الرقمية، المراسلة، والباسوردات.'],
+ ['Lorenz cipher machine','<b>مكينة لورنز:</b> استعملها الألمان بالحرب العالمية الثانية حتى يشفرون اتصالات القيادة العليا (German High Command). يعني التشفير قديم، مو بس للحاسبات!']],
+ sum:'يحمي البيانات الحساسة، يأمّن التواصل، وموجود بحياتنا كل يوم.',
+ q:['شنو جانت مكينة Lorenz؟',['مكينة تشفير بالحرب العالمية الثانية','أول موبايل','برنامج فيروسات'],0,'شفرت اتصالات القيادة العليا الألمانية.']},
+{t:'الرسالة والقفل والمفتاح',en:'Plaintext, Encryption, Ciphertext, Decryption, Key',say:`اكتب كلمة بالإنكليزي. <b>المفتاح</b> رقم سري: إذا جان 3، كل حرف يمشي 3 خطوات، يعني A تصير D. صديقك لازم يعرف نفس الرقم حتى يرجّعها. جرب تنطيه رقم غلط!`,w:'caesar',
+ more:`<b>Plaintext</b>: الرسالة العادية، أي واحد يقراها.<br><b>Encryption</b>: نحول العادية إلى خرابيط.<br><b>Ciphertext</b>: الخرابيط اللي طلعت.<br><b>Decryption</b>: نرجّع الخرابيط رسالة عادية (بالسلايد ناقصها حرف: Decrption).<br><b>Key</b>: المعلومة السرية اللي نشفر ونفك بيها.<br>لعبة الحروف هاي للفهم بس، والتشفير الحقيقي أصعب هواية.`+D('Encryption: the process of converting plaintext into an unintelligible format (ciphertext). Decryption: the process of converting ciphertext into plaintext. Key: the secret piece of information used for encryption and decryption.'),
+ sum:'Plaintext تنقفل بالمفتاح وتصير Ciphertext، وبالمفتاح ترجع Plaintext.',
+ q:['الخرابيط اللي تطلع بعد التشفير شنو اسمها؟',['Plaintext','Ciphertext','Key'],1,'Cipher يعني شفرة، فـ Ciphertext هو النص المشفّر.']},
+{t:'كسر الشفرة بدون مفتاح',en:'Cryptanalysis',say:`هسه إنت القرد الذكي! لكيت رسالة مشفرة <b>وما عندك المفتاح</b>. جرب المفاتيح واحد واحد لحد ما تطلع كلمة إنكليزية مفهومة.`,w:'crack',
+ more:`شفت شكد سهلة؟ لأن أكو 25 مفتاح بس. التشفير القوي بيه مفاتيح هواية كلش وما تلحك تجربها.<br><b>Cryptanalysis</b>: علم استرجاع الرسالة بدون المفتاح.<br><b>Cryptanalyst</b>: الشخص اللي يسوي هالشي، يعني إنت هسه!<br><b>Cryptosystem</b>: النظام كله سوا: الخوارزمية + المفتاح + إدارة المفاتيح.`+D('Cryptanalysis: the science of retrieving the plaintext from ciphertext without knowing the key. Cryptosystem: the combination of algorithm, key, and key management functions used to perform cryptographic operations.'),
+ sum:'Cryptanalysis علم، Cryptanalyst شخص، Cryptosystem النظام كله.',
+ q:['Cryptosystem شنو يجمع؟',['الخوارزمية والمفتاح وإدارة المفاتيح','بس المفتاح','بس الشخص اللي يكسر الشفرة'],0,'Algorithm + key + key management functions.']},
+{t:'كلمات المحاضرة',en:'Terminology',say:`هاي الكلمات تجي بالامتحان أكيد تقريباً! شمبو يحچي المعنى وإنت كول الكلمة.`,w:'game',a:['شنو الكلمة؟',['Plaintext','Ciphertext','Encryption','Decryption','Key','Cryptanalysis'],[
+ ['رسالة أي واحد يكدر يقراها',0,'النص العادي.'],['نحول الرسالة العادية إلى شكل ما ينفهم',2,'عملية القفل.'],['معلومة سرية نقفل ونفتح بيها',4,'المفتاح.'],
+ ['خرابيط ما تنقرا، نتيجة التشفير',1,'النص المشفّر.'],['نرجّع الرسالة الأصلية بالمفتاح',3,'عملية الفتح.'],['نطلّع الرسالة <u>بدون</u> ما نعرف المفتاح',5,'كسر الشفرة. الفرق عن Decryption هو المفتاح.']]],
+ sum:'اللي ينتهي بـ text نص، واللي ينتهي بـ tion عملية.',
+ q:['شنو الفرق بين Decryption و Cryptanalysis؟',['Decryption بالمفتاح، و Cryptanalysis بدونه','نفس الشي','Decryption أسرع بس'],0,'الاثنين يطلعون الرسالة، بس واحد عنده المفتاح والثاني يحاول بدونه.']},
+{t:'أربع صناديق سودة',en:'Cryptographic Primitives',say:`شمبو يستعمل التلفزيون وما يعرف شنو جواه. هنا نفس الشي: الأدوات <b>صناديق سودة</b> (black boxes). ما ندرس الرياضيات اللي جوّه، بس نعرف <b>كل صندوق شيسوي</b>.`,w:'tiles',a:[
+ ['Cryptographic hash','<b>بصمة:</b> تدخل أي شي، يطلع كود ثابت الطول. وما يرجع لورا.'],
+ ['Symmetric encryption','<b>مفتاح واحد:</b> نفس المفتاح يقفل ويفتح.'],
+ ['Asymmetric encryption','<b>مفتاحين:</b> واحد يقفل ومعروف للكل، وواحد يفتح وسري.'],
+ ['Digital signatures','<b>توقيع:</b> يثبت منو كتب الرسالة وإنها ما تغيرت.']],
+ more:D('We use cryptography primitives as "black boxes". Four primitives: cryptographic hash, symmetric encryption, asymmetric encryption, digital signatures.'),
+ sum:'أربع أدوات: Hash، Symmetric، Asymmetric، Digital signature.',
+ q:['ليش نسميهن black boxes؟',['لأن لونهن أسود','لأن نستعملهن بدون ما ندرس الرياضيات جواهن','لأنهن خربانات'],1,'يهمنا الخصائص مالتهن، مو شلون يشتغلن من جوّه.']},
+{t:'البصمة Hash',en:'Cryptographic Hash: H(m) = c',say:`مكينة عصير! تحط موزة وحدة أو ألف موزة، يطلع <b>نفس حجم الكلاص</b>. ومن العصير <b>ما تكدر ترجّع الموزة</b>. اكتب أي شي وشوف.`,w:'hashlen',
+ more:`$m$ هي الرسالة، و $H$ المكينة، و $c$ البصمة اللي تطلع.<br>السلايد ينطي مثالين: <b>MD5 و SHA-1</b>. احفظهن للامتحان، بس بالواقع انكسرن ولكوا بيهن تصادمات، فاليوم نستعمل <b>SHA-256</b>، وهو اللي باللعبة فوك.`+D('A cryptographic hash is a fixed-size, unique "digital fingerprint" generated by a mathematical algorithm (a hash function) from any input data, ensuring data integrity.'),
+ sum:'أي رسالة تدخل، بصمة ثابتة الطول تطلع. وأي تغيير صغير يبدّلها كلها.',
+ q:['دخلنا كتاب كامل بـ SHA-256 وبعدها دخلنا حرف واحد. شنو طول البصمة؟',['الكتاب بصمته أطول','نفس الطول بالضبط','الحرف ما إله بصمة'],1,'Variable-length messages, fixed-length checksum. الطول ثابت دائماً.']},
+{t:'صفات البصمة الزينة',en:'Hash Properties',say:`مو أي مكينة تصير Hash. لازم يكون بيها صفات. شمبو يحچي الموقف وإنت كول الصفة.`,w:'game',a:['شنو الصفة؟',['One-way','Collision-resistant','Deterministic'],[
+ ['نفس الكلمة تنطي نفس البصمة كل مرة',2,'Deterministic: نفس الداخل، نفس الطالع.'],
+ ['عندك البصمة وما تكدر تعرف الرسالة',0,'One-way (irreversible): باتجاه واحد، ما ترجع.'],
+ ['صعب كلش تلكى رسالتين إلهن نفس البصمة',1,'Collision-resistant: مقاوم للتصادم.'],
+ ['من العصير ما تكدر ترجّع الموزة',0,'One-way.']]],
+ more:`<b>الخصائص الأربعة مثل السلايد:</b><br>1. عندك $m$: سهل تحسب $H(m)$<br>2. عندك $c$: صعب تلكى $m$<br>3. عندك $m$: صعب تلكى رسالة <u>ثانية</u> $m'$ بحيث $H(m')=H(m)$<br>4. صعب تلكى <u>أي</u> رسالتين $m$ و $m'$ إلهن نفس البصمة<br><b>الفرق بين 3 و 4:</b> بالثالثة الرسالة الأولى مفروضة عليك، وبالرابعة إنت تختار الثنتين.`+D('Key properties: one-way (irreversible), collision-resistant (hard to find two inputs with the same output), and deterministic (same input always gives the same output).'),
+ sum:'One-way ما ترجع، Collision-resistant ما تتشابه، Deterministic ما تتغير.',
+ q:['Collision يعني شنو؟',['رسالتين مختلفتين إلهن نفس البصمة','البصمة طويلة','المفتاح ضاع'],0,'Collision يعني تصادم، والـ Hash الزين يخلي هالشي صعب كلش.']},
+{t:'مفتاح واحد للكل',en:'Symmetric Encryption (Secret-key)',say:`شمبو وصديقه عندهم <b>نفس المفتاح</b>. شمبو يقفل الصندوق، وصديقه يفتحه بنسخته. اختار المفتاح اللي نفتح بيه.`,w:'lock',a:'sym',
+ more:`$c=enc(m, K)$ نقفل الرسالة $m$ بالمفتاح $K$<br>$m=dec(c, K)$ نفتح بنفس المفتاح $K$<br><b>أمثلة:</b> DES و AES. (للواقع: DES قديم وانكسر، و AES هو المستعمل اليوم.)`+D('Symmetric (secret-key) encryption: encryption and decryption use the same key. Examples: DES, AES.'),
+ sum:'Symmetric = مفتاح واحد سري يقفل ويفتح. مثل DES و AES.',
+ q:['أي مثال على Symmetric؟',['RSA','AES','SHA-1'],1,'AES و DES مفتاح واحد. RSA مفتاحين، و SHA-1 هو Hash.']},
+{t:'أربع هجمات',en:'Attack Types',say:`القرد الحرامي يريد يكسر القفل. كل هجوم يختلف بشي واحد: <b>الحرامي شنو عنده؟</b> كلمة <b>Oracle</b> يعني مكينة تجاوبه: ينطيها رسالة وتشفرها، أو ينطيها مشفّر وتفكه، بس ما تكله المفتاح.`,w:'game',a:['أي هجوم؟',['Ciphertext only','Known-plaintext','Chosen-plaintext','Chosen-ciphertext'],[
+ ['عنده بس الخرابيط، وماكو شي ثاني',0,'عنده ciphertext بس، ويحاول يعرف الرسالة.'],
+ ['عنده رسالة عادية وياها نسختها المشفرة',1,'يعرف الاثنين، ويحاول يعرف المفتاح.'],
+ ['يختار رسالة بكيفه، والمكينة تشفرها',2,'Encryption oracle: هو يختار الـ plaintext.'],
+ ['يختار خرابيط بكيفه، والمكينة تفكها',3,'Decryption oracle: هو يختار الـ ciphertext.']]],
+ more:`<b>التشفير الزين يصمد:</b><br>1. Ciphertext only: صعب يعرف <u>الرسالة</u><br>2. Known-plaintext: صعب يعرف <u>المفتاح</u><br>3. Chosen-plaintext: صعب يعرف <u>المفتاح</u><br>4. Chosen-ciphertext: صعب يعرف <u>المفتاح</u><br><b>طريقة الحفظ:</b> Known يعني يعرف، Chosen يعني يختار.`,
+ sum:'الأول عنده المشفّر بس، الثاني يعرف الاثنين، الثالث يختار رسالة، الرابع يختار مشفّر.',
+ q:['الحرامي عنده encryption oracle. أي هجوم؟',['Chosen-plaintext attack','Ciphertext only attack','Chosen-ciphertext attack'],0,'يختار plaintext والمكينة تشفره إله.']},
+{t:'مشكلة المفاتيح الهواية',en:'The Key Management Problem',say:`كل <b>قردين</b> يريدون يحچون بالسر يحتاجون <b>مفتاح إلهم وحدهم</b>. كل خط بالرسم = مفتاح. زيد القرود وشوف المفاتيح شلون تنفجر!`,w:'mesh',
+ more:`السلايد كاتب $O(N^{2})$ يعني: إذا القرود صاروا ضعف، المفاتيح تصير تقريباً <b>أربع أضعاف</b>.<br>العدد بالضبط: $@f{N(N-1)}{2}$. القسمة على 2 لأن مفتاح شمبو وصديقه هو نفسه مفتاح صديقه وشمبو.<br>لهذا نحتاج طريقة لإدارة المفاتيح أو الاتفاق عليها.`+D('Every pair of communicating parties needs to establish a shared key. This leads to $O(N^{2})$ keys for N parties, and typically requires a key-management / key agreement scheme.'),
+ sum:'كل زوج يحتاج مفتاح، فالعدد يكبر مثل N².',
+ q:['4 أشخاص، كم مفتاح يحتاجون بالضبط؟',['4','6','16'],1,'$@f{4*3}{2}=6$. جرب السلايدر على 4 وعد الخطوط.']},
+{t:'نتفق على سر كدام الناس',en:'Diffie-Hellman Key Agreement (1976)',say:`Alice و Bob يريدون نفس المفتاح السري، بس كل القرود تتسمع! الحيلة: كل واحد <b>يختار رقم سري وما يكوله</b>، ويدز نتيجة حساب بس. وبالنهاية يطلعلهم <b>نفس الرقم</b>. بدّل الأرقام وشوف.`,w:'dh',
+ more:`Alice تدز $α^{a_{1}}$ و Bob يدز $α^{a_{2}}$<br>Alice تحسب $(α^{a_{2}})^{a_{1}}$ و Bob يحسب $(α^{a_{1}})^{a_{2}}$<br>والاثنين يساوون $α^{a_{1}*a_{2}}$ لأن ترتيب الضرب ما يفرق: $3*4=4*3$<br><b>mod</b> يعني باقي القسمة. السلايد ما كاتبه، بس بالحقيقة لازم موجود، لأن هو اللي يخلي الحرامي صعب عليه يرجع للرقم السري.`,
+ sum:'كل واحد يخفي رقمه، يتبادلون النتائج، ويطلعلهم نفس السر بدون ما يدزوه.',
+ q:['بـ Diffie-Hellman، شنو اللي يندز بالشبكة؟',['الأرقام السرية $a_{1}$ و $a_{2}$','$α^{a_{1}}$ و $α^{a_{2}}$ بس','المفتاح المشترك النهائي'],1,'الأرقام السرية والمفتاح النهائي ما يطلعون من الجهاز أبد.']},
+{t:'قفل للكل ومفتاح إلك',en:'Asymmetric Encryption (Public-key)',say:`Bob يوزع <b>أقفال مفتوحة</b> على كل القرود. أي قرد يقفل صندوق ويدزه. بس <b>المفتاح اللي يفتح عند Bob وحده</b>! القفل = المفتاح العام، والمفتاح = الخاص. جرب منو يفتح.`,w:'lock',a:'asym',
+ more:`<b>Public key</b> $K_{pub}$: نعلنه للكل.<br><b>Private key</b> $K_{priv}$: يعرفه صاحبه بس.<br>$c=enc(m, K_{pub})$ نقفل بالعام<br>$m=dec(c, K_{priv})$ نفتح بالخاص<br><b>أمثلة:</b> RSA و El-Gamal.<br><b>ملاحظة السلايد:</b> هجوم Known-plaintext و Chosen-plaintext يعتبر موجود <u>بالتعريف</u>، لأن المفتاح العام عند الكل، فأي واحد يكدر يشفر أي رسالة يريدها. ومع هذا يبقى صعب يعرف المفتاح الخاص.`+D('Every party has a pair of keys: the public key is announced to everyone, the private key is known to the owner only. It is hard to infer the private key from the public key. Examples: RSA, El-Gamal.'),
+ sum:'العام يقفل، والخاص يفتح. ومن العام صعب تعرف الخاص.',
+ q:['تريد تدز رسالة سرية لـ Bob. بأي مفتاح تشفرها؟',['المفتاح العام مال Bob','المفتاح الخاص مالك','المفتاح الخاص مال Bob'],0,'تقفلها بالعام مال المستلم، وهو يفتحها بالخاص مالته.']},
+{t:'منو أحسن: مفتاح لو مفتاحين؟',en:'Symmetric vs. Public-key Crypto',say:`مفتاحين أذكى، بس <b>أبطأ</b>. مثل قاصة بنك: أمينة بس تاخذ وقت. صنّف كل جملة.`,w:'game',a:['على منو تنطبق؟',['Symmetric (مفتاح واحد)','Asymmetric (مفتاحين)'],[
+ ['أسرع بهواية',0,'Public-key أبطأ بهواية من Symmetric.'],
+ ['يحتاج كل زوج مفتاح مشترك',0,'هاي مشكلة إدارة المفاتيح.'],
+ ['ما يحتاج قناة آمنة حتى ندز المفتاح',1,'المفتاح العام أصلاً للكل، خل يشوفوه.'],
+ ['بيه <bdi dir="ltr">&lt;public, private&gt;</bdi>',1,'زوج مفاتيح لكل شخص.'],
+ ['مثاله AES',0,'و DES هم.'],['مثاله RSA',1,'و El-Gamal هم.']]],
+ more:`<b>Key generation</b>: نسوي زوج المفاتيح، وعادةً نستعمل أرقام شبه عشوائية (pseudo-random number generation).`+D('Public-key crypto does not need to share $O(N^{2})$ keys and does not need a secure channel to transmit the public key, but it is much slower than symmetric-key encryption.'),
+ sum:'Symmetric سريع بس مشاركة المفتاح صعبة. Asymmetric مشاركته سهلة بس بطيء.',
+ q:['شنو عيب Public-key؟',['أبطأ بهواية','يحتاج قناة آمنة للمفتاح العام','ما بيه مفتاح خاص'],0,'Much slower than symmetric-key encryption.']},
+{t:'نجمع الاثنين: ندز السر بالقفل العام',en:'Using Public Key to Establish a Shared Secret',say:`الحل الذكي: نستعمل البطيء <b>مرة وحدة بس</b> حتى ندز سر صغير، وبعدها نحچي بالسريع! امشي ويا Alice و Bob خطوة خطوة.`,w:'steps',a:[
+ ['$Bob → Alice: PK_{B}$','Bob يدز قفله العام. عادي خل الكل يشوفه.'],
+ ['$Alice: s$','Alice تختار رقم سري عشوائي s.'],
+ ['$C=E(PK_{B}, s)$','تقفل السر بقفل Bob وتدز C. الحرامي يشوف خرابيط بس.'],
+ ['$s=D(SK_{B}, C)$','Bob يفتحه بمفتاحه الخاص (SK يعني Secret Key).'],
+ ['$Alice: s , Bob: s$','هسه الاثنين عندهم نفس السر s، ويكملون بـ Symmetric السريع.']],
+ more:`بالسلايد مكتوب $C=E(PK_{B}, m)$ و $m=D(SK_{B}, C)$. الـ $m$ هنا هي نفسها السر $s$.`,
+ sum:'ندز السر بـ Public-key، وبعدها نحچي بـ Symmetric.',
+ q:['شنو يفتح Bob بيه الرسالة C؟',['المفتاح العام مالته','المفتاح الخاص مالته','المفتاح العام مال Alice'],1,'$SK_{B}$ هو المفتاح السري مال Bob، وبس هو عنده.']},
+{t:'التوقيع الرقمي',en:'Digital Signature',say:`هنا <b>نعكس المفاتيح</b>! شمبو يوقع بمفتاحه <b>الخاص</b>، والكل يتأكد بمفتاحه <b>العام</b>. مثل ختم بس هو عنده. جرب تغش!`,w:'sign',
+ more:`<b>التوقيع:</b> $sig=Sign(m, K_{priv})$<br><b>التأكد:</b> $Verify(sig, K_{pub}, m)=True$<br><b>خاصيتين:</b> التأكد يحتاج بس المفتاح العام، وبس صاحب المفتاح الخاص يكدر يسوي توقيع صحيح.<br><b>فايدتين:</b> <u>Data authenticity</u>: المرسل يوقع والمستلم يتأكد. <u>Non-repudiation</u>: التوقيع دليل إن صاحب المفتاح الخاص هو اللي سواها.<br><b>أمثلة:</b> RSA, DSA, El-Gamal`+D('Only the owner of the corresponding private key can produce a valid signature. Verification needs only the public key. The signature serves as proof that the message is generated by the private-key holder.'),
+ sum:'بالتشفير: العام يقفل والخاص يفتح. بالتوقيع: الخاص يوقع والعام يتأكد.',
+ q:['شمبو يريد يوقع رسالة. شنو يستعمل؟',['مفتاحه الخاص','مفتاحه العام','المفتاح العام مال صديقه'],0,'لو يوقع بالعام، جان أي واحد يكدر يقلد توقيعه.']},
+{t:'وين نستعمل التشفير؟',en:'Applications of Cryptography',say:`ثمان أماكن من سلايد التطبيقات. دوس على كل واحد.`,w:'tiles',a:[
+ ['ATM','<b>الصراف الآلي:</b> رقمك السري يروح للبنك مشفّر.'],
+ ['Email-Passwords','<b>باسورد الإيميل:</b> ما ينحفظ مثل ما هو، ينحفظ محمي.'],
+ ['E-Payment','<b>الدفع الإلكتروني:</b> رقم البطاقة ما ينشاف بالطريق.'],
+ ['E-Commerce','<b>التسوق أونلاين:</b> طلبك ومعلوماتك محمية بينك وبين الموقع.'],
+ ['Electronic Voting','<b>التصويت الإلكتروني:</b> صوتك سري ومحد يبدله.'],
+ ['Defence Services','<b>الدفاع والجيش:</b> اتصالات محد يتنصت عليها، مثل قصة Lorenz.'],
+ ['Securing Data','<b>حماية البيانات:</b> ملفات مشفرة حتى لو انسرق الجهاز.'],
+ ['Access Control','<b>التحكم بالوصول:</b> نتأكد منو إنت قبل ما تدخل.']],
+ sum:'ATM، إيميل، دفع، تسوق، تصويت، دفاع، حماية بيانات، وتحكم بالوصول.',
+ q:['أي وحدة من تطبيقات التشفير بالسلايد؟',['Electronic Voting','Painting','Cooking'],0,'التصويت الإلكتروني لازم يكون سري وما يتغير.']},
+{t:'أي صندوق أسود أستعمل؟',en:'Choosing the Primitive',say:`آخر لقمة قبل الامتحان! شمبو عنده مشكلة، وإنت اختارله الأداة.`,w:'game',a:['شنو الأداة؟',['Hash','Symmetric','Asymmetric','Digital signature'],[
+ ['أريد أعرف إذا الملف تغير، بدون أي مفتاح',0,'نقارن البصمات.'],
+ ['أريد أشفر فيلم جبير بسرعة، وصديقي عنده نفس المفتاح',1,'سريع ومفتاح واحد.'],
+ ['أريد أدز سر لواحد ما شايفه من قبل ولا متفقين على مفتاح',2,'نشفر بمفتاحه العام.'],
+ ['أريد أثبت أني كتبت الرسالة وما أكدر أنكر',3,'Non-repudiation.'],
+ ['MD5 و SHA-1',0,'أمثلة على Hash.'],['DES و AES',1,'أمثلة على Symmetric.'],['DSA',3,'خوارزمية توقيع بس، مو تشفير.']]],
+ more:`<b>انتبه لمصيدة:</b> RSA و El-Gamal مذكورين <u>مرتين</u> بالمحاضرة: بالـ Asymmetric encryption وبالـ Digital signature. أما DSA للتوقيع بس.`,
+ sum:'Hash للتغيير، Symmetric للسرعة، Asymmetric لمشاركة السر، Signature للإثبات.',
+ q:['أي خوارزمية تنذكر بالتشفير <b>و</b>التوقيع؟',['RSA','DES','MD5'],0,'و El-Gamal هم مثلها.']}],
+extra:[
+ ['التشفير يساوي الأمن كله؟',['إي','لا، هو جزء منه'],1,'Cryptography is part of, but not equal to, security.'],
+ ['بـ $c=enc(m, K)$ شنو هي $c$؟',['Ciphertext','Plaintext','Key'],0,'c النص المشفّر، m الرسالة، K المفتاح.'],
+ ['Diffie-Hellman شنو فايدته؟',['نتفق على مفتاح مشترك','نسوي بصمة لملف','نضغط الملفات'],0,'Key agreement: اتفاق على مفتاح.'],
+ ['حتى أتأكد من توقيع شمبو شنو أحتاج؟',['مفتاحه الخاص','مفتاحه العام','ما أحتاج شي'],1,'Verification needs only the public key.'],
+ ['5 أشخاص يستعملون Symmetric، كل زوج بمفتاح. كم مفتاح؟',['5','10','25'],1,'$@f{5*4}{2}=10$'],
+ ['"نفس الداخل ينطي نفس الطالع" أي صفة؟',['One-way','Deterministic','Collision-resistant'],1,'ثابتة وما بيها عشوائية.']]};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// ---- math markup: ^{} _{} @f{}{} @r{} @n{k}{} @l{}
+function M(src){let i=0;const arg=()=>{i++;const r=go('}');i++;return r};
+ function go(end){let o='';while(i<src.length&&src[i]!==end){const c=src[i];
+  if(c==='^'&&src[i+1]==='{'){i++;o+='<sup>'+arg()+'</sup>'}
+  else if(c==='_'&&src[i+1]==='{'){i++;o+='<sub>'+arg()+'</sub>'}
+  else if(c==='@'){const k=src[i+1];i+=2;
+   if(k==='f'){const a=arg(),b=arg();o+=`<span class="fr"><span>${a}</span><span>${b}</span></span>`}
+   else if(k==='r')o+='√<span class="rt">'+arg()+'</span>';
+   else if(k==='n'){const a=arg();o+=`<sup>${a}</sup>√<span class="rt">${arg()}</span>`}
+   else if(k==='l')o+=`<span class="li"><span>lim</span><small>${arg()}</small></span>`}
+  else{o+=c==='-'?'−':c==='*'?' × ':c==='<'?'&lt;':c==='>'?'&gt;':c;i++}}return o}
+ let r='';while(i<src.length){r+=go('}');if(src[i]==='}'){r+='}';i++}}return `<span class="m">${r}</span>`}
+// keeps formulas inside Arabic sentences left-to-right
+const ltr=s=>s.split(/(<[^>]*>)/).map(p=>p[0]==='<'?p:p.replace(/[−+√(]*[A-Za-z0-9½Δ][A-Za-z0-9½Δ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻ˣ √+−×÷=≠≥≤·\/().^|,:'-]*/g,m=>{let e=m.length;while(e&&/[ ,:.(=]/.test(m[e-1])&&!/=\.\.\.$/.test(m.slice(0,e)))e--;let r=m.slice(0,e);const n=c=>r.split(c).length-1;if(n('(')!==n(')')||!/[=×÷+−\/^√≥≤≠()⁻]/.test(r))return m;return`<bdi dir="ltr">${r}</bdi>${m.slice(e)}`})).join('');
+const T=s=>s.split(/(\$[^$]+\$)/).map(p=>/^\$.+\$$/.test(p)?M(p.slice(1,-1)):ltr(p)).join('');
+const fmt=n=>{if(!isFinite(n))return n>0?'∞':'−∞';return String(+n.toFixed(4)).replace('-','−')};
+const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;if(p)p.append(e);return e};
+const BAN='<svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5c-1 16 8 28 25 28 3-1 4-4 1-5C22 27 15 18 13 5z" fill="#ffc400" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M7 6l1-4 5 0 1 4z" fill="#2a1608"/></svg>';
+const FACE=(mood='')=>`<g stroke="#2a1608" stroke-width="3"><circle cx="18" cy="58" r="14" fill="#e8b27c"/><circle cx="102" cy="58" r="14" fill="#e8b27c"/><path d="M60 8c30 0 44 22 44 48 0 30-20 52-44 52S16 86 16 56C16 30 30 8 60 8z" fill="#6b3f22"/><path d="M60 34c8-10 32-8 32 14 0 8-4 13-4 19 0 20-14 33-28 33S32 87 32 67c0-6-4-11-4-19 0-22 24-24 32-14z" fill="#f2c491"/></g><path d="M52 9c2-8 8-8 8-2 3-6 9-5 8 3" fill="none" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="51" r="8" fill="#fff"/><circle cx="74" cy="51" r="8" fill="#fff"/><circle cx="47" cy="${mood==='sad'?54:52}" r="4.5" fill="#2a1608"/><circle cx="73" cy="${mood==='sad'?54:52}" r="4.5" fill="#2a1608"/><path d="M56 68q4 3 8 0" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round"/>${mood==='happy'?'<path d="M43 76q17 22 34 0z" fill="#a8261a" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/>':mood==='sad'?'<path d="M48 88q12-10 24 0" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M44 79q16 11 32 0" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round"/>'}`;
+const APE=m=>`<svg viewBox="0 0 120 112" aria-hidden="true">${FACE(m)}</svg>`;
+// ---- state
+const KEY='shimbo-data-security';let S={ban:0,at:{},done:{},won:{}};
+const valid=o=>o&&typeof o==='object'&&o.at&&o.done&&o.won;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#ban').textContent=S.ban};
+const win=k=>{if(!S.won[k]){S.won[k]=1;S.ban++;save();const b=$('.ban');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}};
+
+const slider=(id,min,max,st,v,lab)=>`<label style="display:block"><span>${T(lab)}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"></label>`;
+
+// SHA-256, written out so the fingerprint is real even where crypto.subtle is missing
+function sha(str){const K=[],H=[];let p=2;const fr=x=>(x-Math.floor(x))*2**32|0;while(K.length<64){let ok=1;for(let i=2;i*i<=p;i++)if(p%i===0){ok=0;break}if(ok){if(H.length<8)H.push(fr(p**.5));K.push(fr(Math.cbrt(p)))}p++}
+ const b=[...new TextEncoder().encode(str)],bits=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:bits>>>i*8&255);
+ const R=(x,n)=>x>>>n|x<<32-n;for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<64;i++)w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(R(w[i-2],17)^R(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(R(w[i-15],7)^R(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;
+  let[A,B,C,E0,E,F,G,I]=H;for(let i=0;i<64;i++){const t=I+(R(E,6)^R(E,11)^R(E,25))+(E&F^~E&G)+K[i]+w[i]|0,u=(R(A,2)^R(A,13)^R(A,22))+(A&B^A&C^B&C)|0;I=G;G=F;F=E;E=E0+t|0;E0=C;C=B;B=A;A=t+u|0}[A,B,C,E0,E,F,G,I].forEach((v,i)=>H[i]=H[i]+v|0)}
+ return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+const LOCK='<svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 19v-6a8 8 0 0116 0v6" fill="none" stroke="var(--line)" stroke-width="4"/><rect x="7" y="18" width="26" height="18" rx="4" fill="#ffc400" stroke="#2a1608" stroke-width="3"/><path d="M20 25v5" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/></svg>';
+const W={
+tiles(e,a){tiles(e,a)},
+game(e,a){game(e,...a)},
+rings(e,A){let k=0;const n=A.length,st=n>2?65:120;const d=()=>{e.innerHTML=`<svg viewBox="0 0 400 300" direction="ltr" role="img" aria-label="دوائر وحدة جوّه الثانية: ${A.map(a=>a[0]).join('، ')}">${A.map((a,i)=>{const h=280-i*st,ry=h/2,y=290-ry,on=i===k;return`<g data-i="${i}" style="cursor:pointer"><ellipse cx="200" cy="${y}" rx="${190-i*(n>2?38:60)}" ry="${ry}" fill="${on?'#ffd02e':i%2?'var(--card)':'var(--bg)'}" stroke="var(--line)" stroke-width="${on?5:3}"/><text x="200" y="${i===n-1?y+6:290-h+38}" text-anchor="middle" font-size="18" font-weight="800" style="fill:${on?'#2a1608':'var(--ink)'}">${a[0]}</text></g>`}).join('')}</svg><div class="row" dir="ltr">${A.map((a,i)=>`<button class="${i===k?'on':''}" aria-pressed="${i===k}">${a[0]}</button>`).join('')}</div><div class="fb" style="background:var(--sun2)" aria-live="polite">${T(A[k][1])}</div>`;$$('g[data-i]',e).forEach(g=>g.onclick=()=>{k=+g.dataset.i;d()});$$('button',e).forEach((b,i)=>b.onclick=()=>{k=i;d();$$('button',e)[i].focus()})};d()},
+triad(e){const on=[1,1,1],N=['Confidentiality','Integrity','Availability'],P=[[200,62],[82,232],[318,232]],C=['#8a3fb0','#1f7a3d','#c75a00'],bad=['حارس السرية راح! قرد غريب شاف كم موزة عندك ووين تخبيهن.','حارس السلامة راح! أحد بدّل 10 موزات بـ 3 وإنت ما تدري.','حارس التوفر راح! الموز موجود، بس الباب علك وإنت جوعان.'];const d=()=>{const all=on.every(x=>x);e.innerHTML=`<svg viewBox="0 0 400 290" direction="ltr" role="img" aria-label="مثلث CIA"><path d="M200 62 82 232H318z" fill="${all?'var(--leafbg)':'var(--redbg)'}" stroke="var(--line)" stroke-width="4" ${all?'':'stroke-dasharray="10 8"'}/><g transform="translate(152 122) scale(.8)">${FACE(all?'happy':'sad')}</g>${P.map((p,i)=>`<g data-i="${i}" style="cursor:pointer" opacity="${on[i]?1:.35}"><circle cx="${p[0]}" cy="${p[1]}" r="46" fill="${C[i]}" stroke="var(--line)" stroke-width="4"/><text x="${p[0]}" y="${p[1]+16}" text-anchor="middle" font-size="46" font-weight="800" style="fill:#fff">${N[i][0]}</text></g>`).join('')}</svg><div class="row" dir="ltr">${N.map((x,i)=>`<button class="${on[i]?'on':''}" aria-pressed="${!!on[i]}">${x}</button>`).join('')}</div><div class="fb ${all?'good':'bad'}" aria-live="polite">${all?'الحراس الثلاثة واكفين، والموز بأمان. طفّي واحد منهم.':on.map((x,i)=>x?'':bad[i]).filter(Boolean).join('<br>')}</div>`;const f=i=>{on[i]^=1;d();$$('button',e)[i].focus({preventScroll:true})};$$('button',e).forEach((b,i)=>b.onclick=()=>f(i));$$('g[data-i]',e).forEach(g=>g.onclick=()=>f(+g.dataset.i))};d()},
+wave(e){e.innerHTML=`<div class="pl"></div>${slider('wv',4,32,1,8,'كم درجة بالدرج؟')}<div class="out"></div>`;const f=t=>Math.sin(t*Math.PI*4)*.75+Math.sin(t*Math.PI*10)*.2;const d=()=>{const n=+$('#wv',e).value,Y=(v,m)=>m-v*52;let p='',s='',c=[];for(let i=0;i<=160;i++)p+=(i?'L':'M')+(10+i*2.375).toFixed(1)+' '+Y(f(i/160),75).toFixed(1);for(let i=0;i<n;i++){const v=f((i+.5)/n),q=Math.max(0,Math.min(7,Math.round((v+1)*3.5)));c.push(q.toString(2).padStart(3,'0'));const h=8+q*14,w=380/n;s+=`<rect x="${10+i*w+1}" y="${290-h}" width="${w-2}" height="${h}" fill="#ffc400" stroke="#2a1608" stroke-width="1.5"/>`}$('.pl',e).innerHTML=`<svg viewBox="0 0 400 300" direction="ltr" role="img" aria-label="موجة ناعمة فوق ودرج جوّه"><text x="10" y="18" font-size="17" font-weight="800">Analog</text><path d="${p}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linejoin="round"/><text x="10" y="165" font-size="17" font-weight="800">Digital</text>${s}<path d="M8 290H392" stroke="var(--line)" stroke-width="3"/></svg>`;$('.out',e).innerHTML=`<span class="m" style="white-space:normal;overflow-wrap:anywhere">${c.join(' ')}</span><br>${n<10?'درجات قليلة، الصوت يطلع مشوّه':n<22?'أحسن! الدرج بدا يشبه الموجة':'درجات هواية، صار كلش قريب من الأصل'}`};e.oninput=d;d()},
+cycle(e){const A=[['Create','نسوي البيانات أو نجمعها (Capture)','قطفنا الموزة'],['Store','نخليها بمكان آمن','بالصندوق المقفول'],['Use','نعالجها ونشتغل بيها','أكلنا منها'],['Share','ننقلها لمستخدمين أو أنظمة مخوّلة (Transmit)','انطينا لصديق نعرفه'],['Archive','نحفظها لمدة طويلة أو لأسباب قانونية','خليناها للشتا'],['Destroy','نحذفها نهائياً من ما نحتاجها','القشر بالزبل']],mix=[3,0,5,1,4,2];let k=0,msg='دوس على أول مرحلة: منين تبدي البيانات؟',sel=-1;const pt=i=>{const a=-Math.PI/2+i*Math.PI/3;return[200+135*Math.cos(a),180+130*Math.sin(a)]};const d=()=>{e.innerHTML=`<svg viewBox="0 0 400 360" direction="ltr" role="img" aria-label="دورة حياة البيانات"><circle cx="200" cy="180" r="132" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 7"/><g transform="translate(152 135) scale(.8)">${FACE(k>5?'happy':'')}</g>${A.map((a,i)=>{const[x,y]=pt(i),on=i<k;return`<g data-i="${i}" ${on?'style="cursor:pointer"':''}><circle cx="${x}" cy="${y}" r="42" fill="${on?(sel===i?'#ff9d2e':'#ffd02e'):'var(--bg)'}" stroke="var(--line)" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${on?16:24}" font-weight="800" style="fill:${on?'#2a1608':'var(--ink)'}">${on?a[0]:i+1}</text></g>`}).join('')}</svg><div class="fb" style="background:var(--sun2);text-align:center" aria-live="polite">${msg}</div><div class="row" dir="ltr">${k>5?'<button id="ag" class="go">رتبها من جديد</button>':mix.filter(i=>i>=k).map(i=>`<button data-b="${i}">${A[i][0]}</button>`).join('')}</div>`;const info=i=>`<b>${A[i][0]}:</b> ${A[i][1]}. <span style="color:var(--soft)">(${A[i][2]})</span>`;$$('[data-b]',e).forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(i===k){k++;sel=i;msg=info(i)+(k>5?'<br><b>كملت الدورة! دوس على أي دائرة تراجعها.</b>':'')}else msg=`لا، ${A[i][0]} بعد شوي. فكر: شنو يصير ${k?`بعد ${A[k-1][0]}`:'أول شي'}؟`;d();($('[data-b]',e)||$('#ag',e)).focus({preventScroll:true})});$$('g[data-i]',e).forEach(g=>g.onclick=()=>{const i=+g.dataset.i;if(i<k){sel=i;msg=info(i);d()}});const a=$('#ag',e);if(a)a.onclick=()=>{k=0;sel=-1;msg='دوس على أول مرحلة';d()}};d()},
+dikw(e){const V={0:['"0"','The temperature is 0°C','It is freezing','You should wear a jacket','البس قمصلة!'],45:['"45"','The temperature is 45°C','It is very hot','You should drink water','اشرب مي وابقى بالظل!']},N=['Data','Information','Knowledge','Wisdom'],X=['رقم خام. ما نعرف شنو معناه.','نفس الرقم وياه سياق. عرفنا شنو هو.','فهمنا شلون: ربطناه بشي نعرفه.','طبقنا الفهم وأخذنا قرار.'],C=['#3f8fe0','#4caf50','#ffc400','#b56bd6'];let v=0,k=1;const d=()=>{e.innerHTML=`<div class="row"><span>شمبو شاف الرقم:</span>${[0,45].map(n=>`<button data-v="${n}" class="${n===v?'on':''}" aria-pressed="${n===v}">${n}</button>`).join('')}</div><svg viewBox="0 0 400 270" direction="ltr" role="img" aria-label="هرم DIKW">${N.map((t,i)=>{const y=262-i*62,a=i*42,b=a+42,on=i<k;return`<path d="M${22+a} ${y}H${378-a}L${i===3?`200 ${y-72}`:`${378-b} ${y-60}H${22+b}`}z" fill="${on?C[i]:'var(--bg)'}" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/><text x="200" y="${y-(i===3?12:23)}" text-anchor="middle" font-size="${i===3?14:20}" font-weight="800" style="fill:${on?'#2a1608':'var(--ink)'}">${on?t:'؟'}</text>`}).join('')}</svg><ol class="st">${N.slice(0,k).map((t,i)=>`<li><b>${i+1}</b><div class="scroll">${t}: <strong>${V[v][i]}</strong></div><p>${X[i]}${i===3?' '+V[v][4]:''}</p></li>`).join('')}</ol><div class="row"><button id="up" class="go">${k<4?'اصعد درجة':'ارجع من الأول'}</button></div>`;$$('[data-v]',e).forEach(b=>b.onclick=()=>{v=+b.dataset.v;d()});$('#up',e).onclick=()=>{k=k<4?k+1:1;d();$('#up',e).focus({preventScroll:true})}};d()},
+conf(e){let who=1;const on=[0,0,0],N=['Access Control','Encryption','Data Masking'];const d=()=>{const[ac,en,ma]=on,deny=who&&ac,enc=who&&en;const R=[['الاسم','شمبو الموزي'],['المرض','حساسية من التفاح'],['رقم البطاقة',ma?'<bdi dir="ltr">**** **** **** 1234</bdi>':'<bdi dir="ltr">5555 0000 0000 1234</bdi>']];const G=['x9#Kq2','7f@Lz!0p','Qm4$e8Vd'];const m=!who?[1,ma?'الطبيب مخوّل ويشوف اللي يحتاجه. رقم البطاقة ما يحتاجه بالعلاج، فخفيناه.':'الطبيب مخوّل، فيشوف السجل.']:deny?[1,'Access denied! الباب مسدود بوجهه.'+(en?' وحتى لو سرق الملف، يلكاه مشفّر.':'')]:enc?[1,'وصل للملف، بس كله خرابيط ما تنقرا. التشفير حماك.']:ma?[0,'رقم البطاقة مخفي، بس شاف الاسم والمرض! الـ Masking وحده ما يكفي.']:[0,'مصيبة! الغريب شاف كلشي. شغّل قفل.'];e.innerHTML=`<div class="row"><span>منو يباوع؟</span>${['طبيب مخوّل','قرد غريب'].map((t,i)=>`<button data-w="${i}" class="${i===who?'on':''}" aria-pressed="${i===who}">${t}</button>`).join('')}</div><div class="rec">${deny?`<div class="big" style="direction:rtl">${LOCK.replace('class="i"','class="i" style="width:70px;height:70px"')}<br>ممنوع الدخول</div>`:R.map((r,i)=>`<div><span>${r[0]}</span><b>${enc?`<bdi dir="ltr">${G[i]}</bdi>`:r[1]}</b></div>`).join('')}</div><div class="row" dir="ltr">${N.map((t,i)=>`<button data-c="${i}" class="${on[i]?'on':''}" aria-pressed="${!!on[i]}">${t}</button>`).join('')}</div><div class="fb ${m[0]?'good':'bad'}" aria-live="polite">${m[1]}</div>`;$$('[data-w]',e).forEach(b=>b.onclick=()=>{who=+b.dataset.w;d();$(`[data-w="${who}"]`,e).focus()});$$('[data-c]',e).forEach(b=>b.onclick=()=>{const i=+b.dataset.c;on[i]^=1;d();$(`[data-c="${i}"]`,e).focus()})};d()},
+hash(e){const base='85',h0=sha('grade='+base);e.innerHTML=`<label>درجة شمبو بالنظام (الأصلية 85)<input type="text" inputmode="numeric" id="hs" value="85" maxlength="6" autocomplete="off"></label><div class="row" dir="ltr">${['85','86','58','100'].map(x=>`<button data-x="${x}">${x}</button>`).join('')}</div><div class="rec"><div><span>البصمة الأصلية</span><code dir="ltr">${h0}</code></div><div><span>البصمة هسه</span><code dir="ltr" id="h1"></code></div></div><div class="fb" id="hf1" aria-live="polite"></div>`;const inp=$('input',e);const d=()=>{const h=sha('grade='+inp.value.trim()),n=[...h].filter((c,i)=>c!==h0[i]).length;$('#h1',e).innerHTML=[...h].map((c,i)=>c===h0[i]?c:`<mark>${c}</mark>`).join('');const f=$('#hf1',e);f.className='fb '+(n?'bad':'good');f.textContent=n?`انكشف التلاعب! تغير ${n} رمز من 64، لأن الدرجة مو نفسها.`:'البصمتين نفس الشي. محد لعب بالدرجة.'};inp.oninput=d;$$('[data-x]',e).forEach(b=>b.onclick=()=>{inp.value=b.dataset.x;d()});d()},
+avail(e){let s=[1];const d=()=>{const up=s.filter(x=>x).length,n=s.length;e.innerHTML=`<div class="portal ${up?'good':'bad'}"><b>بوابة الطالب</b><span>${up?'شغالة، تكدر تسجل':'الموقع واكع!'}</span></div><div class="srv">${s.map((x,i)=>`<button data-i="${i}" aria-pressed="${!!x}" aria-label="سيرفر ${i+1} ${x?'شغال':'واكع'}"><svg viewBox="0 0 80 90" aria-hidden="true">${[0,1,2].map(j=>`<rect x="6" y="${6+j*27}" width="68" height="23" rx="5" fill="${x?'var(--leafbg)':'var(--redbg)'}" stroke="var(--line)" stroke-width="3"/><circle cx="18" cy="${17.5+j*27}" r="4.5" fill="${x?'var(--leaf)':'var(--red)'}"/><path d="M32 ${17.5+j*27}h32" stroke="var(--line)" stroke-width="3"/>`).join('')}</svg>سيرفر ${i+1}<br><small>${x?'شغال':'واكع'}</small></button>`).join('')}</div><div class="row"><button id="add" class="go" ${n>2?'disabled':''}>زيد سيرفر (Redundancy)</button><button id="fix">صلّح الكل</button></div><div class="fb ${up?'good':'bad'}" aria-live="polite">${!up?(n===1?'سيرفر واحد وكع، فكلشي وكف! هاي single point of failure. صلّحه وزيد سيرفر ثاني.':'كلهم وكعوا! هنا نحتاج Backup and Recovery ومراقبة.'):up<n?'وكع سيرفر، بس البديل شال الشغل. الطالب حتى ما حس! هاي فايدة Redundancy.':n===1?'عندنا سيرفر واحد بس. دوس عليه حتى توكّعه.':'أكثر من سيرفر جاهز. وكّع واحد وشوف.'}</div>`;$$('[data-i]',e).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;s[i]^=1;d();$(`[data-i="${i}"]`,e).focus()});$('#add',e).onclick=()=>{s.push(1);d()};$('#fix',e).onclick=()=>{s=s.map(()=>1);d()}};d()}
+};
+
+const shift=(s,k)=>s.toUpperCase().replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+k+26)%26+65));
+Object.assign(W,{
+caesar(e){e.innerHTML=`<label>رسالتك (Plaintext)، حروف إنكليزية<input type="text" id="cm" value="BANANA" maxlength="16" autocomplete="off" spellcheck="false"></label>${slider('ck',1,25,1,3,'مفتاح شمبو (التشفير)')}${slider('cd',1,25,1,7,'مفتاح صديقه (الفك)')}<div class="rec"></div><div class="fb" id="cf" aria-live="polite"></div>`;const d=()=>{const m=$('#cm',e).value.replace(/[^A-Za-z ]/g,'').toUpperCase(),k=+$('#ck',e).value,j=+$('#cd',e).value,c=shift(m,k),o=shift(c,-j),ok=k===j;$('.rec',e).innerHTML=[['Plaintext',m],[`شفّرنا، Key = ${k}`,c],[`فكينا، Key = ${j}`,o]].map(r=>`<div><span>${r[0]}</span><b dir="ltr" class="msg">${r[1]||'...'}</b></div>`).join('');const f=$('#cf',e);f.className='fb '+(ok?'good':'bad');f.textContent=!m.trim()?'اكتب كلمة بالحروف الإنكليزية.':ok?'نفس المفتاح! صديقه قرا الرسالة.':`المفتاح غلط، فطلعت خرابيط. خلي مفتاح الفك ${k}.`};e.oninput=d;d()},
+crack(e){const Q=[['MONKEY',11],['BANANA',19],['SECRET',6]];let q=0,k=0;const d=()=>{const c=shift(Q[q][0],Q[q][1]),o=shift(c,-k),ok=k===Q[q][1];e.innerHTML=`<div class="out">الرسالة المشفرة (Ciphertext)</div><div class="big">${c}</div><div class="out">جربنا مفتاح ${k} وطلع:</div><div class="big" style="color:var(${ok?'--leaf':'--red'})">${o}</div><div class="row" dir="ltr"><button data-d="-1" aria-label="المفتاح السابق">−</button><b style="min-width:52px;text-align:center;font-size:24px">${k}</b><button data-d="1" class="go" aria-label="المفتاح التالي">+</button></div><div class="fb ${ok?'good':''}" style="${ok?'':'background:var(--sun2)'}" aria-live="polite">${ok?`كسرتها! المفتاح جان ${k}. إنت هسه Cryptanalyst. <button id="nq">رسالة ثانية</button>`:'مو كلمة مفهومة، كمّل جرب بزر +'}</div>`;$$('[data-d]',e).forEach(b=>b.onclick=()=>{const s=b.dataset.d;k=(k+ +s+26)%26;d();$(`[data-d="${s}"]`,e).focus({preventScroll:true})});const n=$('#nq',e);if(n)n.onclick=()=>{q=(q+1)%Q.length;k=0;d()}};d()},
+hashlen(e){e.innerHTML=`<label>اكتب أي رسالة m<input type="text" id="hm" value="banana" maxlength="200" autocomplete="off" spellcheck="false"></label><div class="row" dir="ltr">${[['banana','banana'],['Banana','Banana'],['banana × 30',Array(30).fill('banana').join('')]].map(x=>`<button data-x="${x[1]}">${x[0]}</button>`).join('')}</div><div class="rec"><div><span>طول الرسالة</span><b id="hl"></b></div><div><span>البصمة c</span><code dir="ltr" id="hc"></code></div><div><span>طول البصمة</span><b>64 رمز، دائماً</b></div></div><div class="fb" style="background:var(--sun2)">بدّل حرف واحد، مثلاً b إلى B، والبصمة تتبدل كلها.</div>`;const i=$('#hm',e),d=()=>{$('#hl',e).textContent=i.value.length+' رمز';$('#hc',e).textContent=sha(i.value)};i.oninput=d;$$('[data-x]',e).forEach(b=>b.onclick=()=>{i.value=b.dataset.x;d()});d()},
+lock(e,mode){const sym=mode==='sym',KEY=(c,x)=>`<g transform="translate(${x} 30)" fill="${c}" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"><path d="M34 14h52v12h-8v10H66V26H34z"/><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="6" fill="var(--bg)"/></g>`;
+ const O=sym?[['K','نفس المفتاح K','#ffc400',1,'انفتح! نفس المفتاح اللي قفل هو اللي فتح.'],['K2','مفتاح ثاني','#e0533f',0,'ما ينفتح. لازم <b>نفس</b> المفتاح.']]:[['Kpub Bob','المفتاح العام مال Bob','#4c9be8',0,'ما ينفتح! العام يقفل بس. ولو جان يفتح، جان الكل قرا الرسالة.'],['Kpriv Bob','المفتاح الخاص مال Bob','#ffc400',1,'انفتح! بس Bob عنده هذا المفتاح.'],['Kpriv Alice','المفتاح الخاص مال Alice','#e0533f',0,'ما ينفتح. حتى Alice اللي قفلتها ما تكدر تفتحها!']];let k=-1;
+ const d=()=>{const o=O[k],open=o&&o[3];e.innerHTML=`<svg viewBox="0 0 440 190" direction="ltr" role="img" aria-label="صندوق ${open?'مفتوح':'مقفول'}">${KEY(sym?'#ffc400':'#4c9be8',14)}<text x="64" y="100" text-anchor="middle" font-size="17" font-weight="800">${sym?'enc: K':'enc: Kpub'}</text><g transform="translate(150 ${open?66:62})" stroke="#2a1608" stroke-width="4" stroke-linejoin="round">${open?'<path d="M0 12 14-34H126L140 12z" fill="#a8642f"/><path d="M36 12c4-34 26-34 28-2M72 12c6-36 34-30 30 0" fill="#ffc400"/>':'<path d="M0 12 14-12H126L140 12z" fill="#a8642f"/>'}<rect y="12" width="140" height="78" rx="5" fill="#c98243"/><rect x="50" y="32" width="40" height="34" rx="5" fill="${open?'#5fd083':'#ffd02e'}"/><path d="M58 32v-9a12 12 0 0124 0${open?'':'v9'}" fill="none" stroke-width="6"/></g>${o?KEY(o[2],330):'<text x="376" y="66" text-anchor="middle" font-size="40" font-weight="800">?</text>'}<text x="376" y="100" text-anchor="middle" font-size="17" font-weight="800">${o?'dec: '+o[0]:'dec'}</text></svg><div class="out">${sym?'الصندوق مقفول بالمفتاح K. بشنو نفتحه؟':'Alice قفلت الصندوق بالمفتاح العام مال Bob. بشنو ينفتح؟'}</div><div class="row">${O.map((x,i)=>`<button data-k="${i}" class="${i===k?'on':''}" aria-pressed="${i===k}">${x[1]}</button>`).join('')}</div><div class="fb ${o?open?'good':'bad':''}" style="${o?'':'background:var(--sun2)'}" aria-live="polite">${o?o[4]:'اختار مفتاح.'}</div>`;$$('[data-k]',e).forEach(b=>b.onclick=()=>{k=+b.dataset.k;d();$(`[data-k="${k}"]`,e).focus({preventScroll:true})})};d()},
+mesh(e){e.innerHTML=slider('ms',2,12,1,4,'كم قرد يريد يحچي؟')+'<div class="pl"></div><div class="out"></div>';const d=()=>{const n=+$('#ms',e).value,P=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[200+125*Math.cos(a),160+125*Math.sin(a)]});let l='';P.forEach((a,i)=>P.slice(i+1).forEach(b=>l+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="var(--red)" stroke-width="2"/>`));$('.pl',e).innerHTML=`<svg viewBox="0 0 400 320" direction="ltr" role="img" aria-label="${n} قرود وبيناتهم ${n*(n-1)/2} مفتاح">${l}${P.map(p=>`<g transform="translate(${p[0]-21} ${p[1]-20}) scale(.35)">${FACE()}</g>`).join('')}</svg>`;$('.out',e).innerHTML=`${M(`N=${n}`)} ، المفاتيح: ${M(`@f{${n}*${n-1}}{2}=${n*(n-1)/2}`)}<br>بـ Public-key يحتاجون بس ${n} أزواج مفاتيح، زوج لكل قرد.`};e.oninput=d;d()},
+dh(e){const p=23,g=5,pw=(b,x)=>{let r=1;while(x--)r=r*b%p;return r};e.innerHTML=`<div class="out">معلوم للكل: ${M('α=5')} و ${M('p=23')}</div>${slider('d1',2,15,1,6,'سر Alice')}${slider('d2',2,15,1,13,'سر Bob')}<div class="pl"></div><div class="fb good"></div>`;const d=()=>{const a=+$('#d1',e).value,b=+$('#d2',e).value,A=pw(g,a),B=pw(g,b),s=pw(B,a);$('.pl',e).innerHTML=`<div class="dh"><div><h3>Alice</h3><p>سرها: <b>${a}</b></p><p>تدز</p>${M(`5^{${a}} mod 23=${A}`)}<p>توصلها ${B}، تحسب</p>${M(`${B}^{${a}} mod 23=${s}`)}</div><div><h3>Bob</h3><p>سره: <b>${b}</b></p><p>يدز</p>${M(`5^{${b}} mod 23=${B}`)}<p>توصله ${A}، يحسب</p>${M(`${A}^{${b}} mod 23=${pw(A,b)}`)}</div></div>`;$('.fb',e).innerHTML=`الاثنين طلعلهم <b>${s}</b>! الحرامي شاف بس ${A} و ${B}. (بالواقع الأرقام عملاقة، مو 23.)`};e.oninput=d;d()},
+steps(e,A){let n=1;const d=()=>{e.innerHTML=`<ol class="st">${A.slice(0,n).map((s,i)=>`<li><b>${i+1}</b><div class="scroll">${T(s[0])}</div><p>${T(s[1])}</p></li>`).join('')}</ol><div class="row"><button id="sx" class="go">${n<A.length?'الخطوة الجاية':'من جديد'}</button></div>`;$('#sx',e).onclick=()=>{n=n<A.length?n+1:1;d();$('#sx',e).focus({preventScroll:true})}};d()},
+sign(e){let t=0,f=0;const m='عندي 10 موزات';const d=()=>{const ok=!t&&!f;e.innerHTML=`<div class="rec"><div><span>الرسالة</span><b>${t?'عندي <mark>3</mark> موزات':m}</b></div><div><span>منو وقّع؟</span><b>${f?'<mark>قرد مزيف</mark> بمفتاحه الخاص':'شمبو بمفتاحه الخاص'}</b></div><div><span>نتأكد بـ</span><b>المفتاح العام مال شمبو</b></div></div><div class="big">Verify = ${ok?'True':'False'}</div><div class="row"><button data-s="t" class="${t?'on':''}" aria-pressed="${!!t}">بدّل الرسالة بعد التوقيع</button><button data-s="f" class="${f?'on':''}" aria-pressed="${!!f}">خلي قرد مزيف يوقع</button></div><div class="fb ${ok?'good':'bad'}" aria-live="polite">${ok?'التوقيع صحيح: الرسالة من شمبو وما تغيرت.':[t?'الرسالة تغيرت، فالتوقيع ما يطابقها.':'',f?'المزيف ما عنده المفتاح الخاص مال شمبو، فانكشف.':''].filter(Boolean).join('<br>')}</div>`;$$('[data-s]',e).forEach(b=>b.onclick=()=>{const s=b.dataset.s;s==='t'?t^=1:f^=1;d();$(`[data-s="${s}"]`,e).focus({preventScroll:true})})};d()}
+});
+
+function tiles(e,A){let k=0;e.innerHTML=`<div class="tiles">${A.map(a=>`<button dir="ltr">${a[0]}</button>`).join('')}</div><div class="fb" style="background:var(--sun2);overflow-x:auto;line-height:2.1" aria-live="polite"></div>`;const d=()=>{$('.fb',e).innerHTML=T(A[k][1]);$$('.tiles button',e).forEach((b,i)=>b.classList.toggle('on',i===k))};$$('.tiles button',e).forEach((b,i)=>b.onclick=()=>{k=i;d()});d()}
+function game(e,t,o,A){let k=0;const d=()=>{if(k>=A.length){e.innerHTML='<div class="out">خلصت كل المواقف!</div><div class="row"><button class="go">من جديد</button></div>';$('button',e).onclick=()=>{k=0;d()};return}e.innerHTML=`<div class="out">${A[k][0]}<br>${t} (${k+1}/${A.length})</div><div class="row">${o.map(x=>`<button>${x}</button>`).join('')}</div><div class="out" id="r"></div>`;$$('button',e).forEach((b,i)=>b.onclick=()=>{if(i===A[k][1]){$$('button',e).forEach(x=>x.disabled=true);b.classList.add('good');const r=$('#r',e);r.innerHTML=`صح! ${A[k][2]} <button class="go">التالي</button>`;$('button',r).onclick=()=>{k++;d()}}else{b.classList.add('bad');b.disabled=true;$('#r',e).textContent='لا، فكر مرة ثانية'}})};d()}
+// ---- question
+function ask(host,q,key,cb){const[t,o,a,w]=q,ord=o.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ord[i],ord[j]]=[ord[j],ord[i]]}
+ const r=el(`<div class="q"><h3>${T(t)}</h3><div class="o">${ord.map(i=>`<button data-i="${i}">${T(o[i])}</button>`).join('')}</div><div aria-live="polite"></div></div>`,host);
+ $$('.o button',r).forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===a;$$('.o button',r).forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('good')});if(!ok)b.classList.add('bad');r.lastElementChild.innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'صح!':'لا، بس هسه تتعلمها:'}</b> ${T(w)}</div>${!ok&&!cb?'<div class="row"><button>جرب مرة ثانية</button></div>':''}`;if(ok)win(key);const re=$('.row button',r);if(re)re.onclick=()=>{const n=document.createElement('div');r.replaceWith(n);ask(n,q,key)};cb&&cb(ok)})}
+function exam(e,l){const A=[...l.bites.filter(b=>b.q).map(b=>b.q),...l.extra];for(let i=A.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[A[i],A[j]]=[A[j],A[i]]}let k=0,ok=0;const d=()=>{e.innerHTML='';if(k>=A.length){const p=ok/A.length;e.innerHTML=`<div style="text-align:center"><div style="max-width:150px;margin:auto">${APE(p>=.5?'happy':'sad')}</div><div class="big">${ok} / ${A.length}</div><p style="margin:10px auto">${p>=.85?'شمبو فخور بيك، إنت جاهز!':p>=.5?'زين! راجع اللقمات اللي غلطت بيها.':'ارجع للقمات على كيفك وبعدها جرب مرة ثانية.'}</p><button class="go">امتحان جديد</button></div>`;$('button',e).onclick=()=>exam(e,l);S.done[l.id+'-x']=1;save();return}
+ el(`<div class="out">سؤال ${k+1} من ${A.length} ، الصح لحد هسه ${ok}</div>`,e);ask(e,A[k],`x-${l.id}-${A[k][0]}`,g=>{if(g)ok++;const b=el(`<div class="row"><button class="go">${k+1<A.length?'السؤال الجاي':'شوف نتيجتي'}</button></div>`,e);$('button',b).onclick=()=>{k++;d()}})};d()}
+// ---- pages
+const app=$('#app'),home=$('#home');
+function drawHome(){$('#lecs').innerHTML=L.map((l,i)=>{const n=l.bites.length+1,d=Object.keys(S.done).filter(k=>k.startsWith(l.id+'-')).length;return`<a href="#${l.id}"><span class="n">${i+1}</span><span><h3>${l.t}</h3><p>${l.d}</p><span class="bar" style="display:block" role="img" aria-label="خلصت ${d} من ${n}"><i style="width:${Math.min(100,d/n*100)}%"></i></span></span></a>`}).join('')}
+function lesson(l){S.l=l.id;const B=l.bites,n=B.length+1,k=Math.max(0,Math.min(n-1,S.at[l.id]|0)),b=B[k];
+ const mv=j=>{S.at[l.id]=j;save();lesson(l);scrollTo(0,0);$('h2',app).focus({preventScroll:true})};
+ app.innerHTML=`<div class="wrap"><div class="chips" aria-label="اللقمات">${Array.from({length:n},(_,i)=>`<button class="${i===k?'on':S.done[`${l.id}-${i<B.length?i:'x'}`]?'done':''}" ${i===k?'aria-current="step"':''} aria-label="${i<B.length?B[i].t:'الامتحان'}" title="${i<B.length?B[i].t:'الامتحان'}">${i<B.length?i+1:'؟'}</button>`).join('')}</div>
+ <div style="color:var(--soft);font-weight:700">${l.s}: ${l.t}</div><h2 tabindex="-1" style="outline:0">${b?T(b.t):'امتحان المحاضرة'}</h2>${b?`<span class="en">${b.en}</span>`:''}
+ <div class="say">${APE(b?'':'happy')}<div><p>${b?T(b.say):'هسه نشوف شنو بقى بالراس! أسئلة مخلوطة من كل اللقمات، وكل جواب وياه السبب.'}</p></div></div>
+ <div class="play"></div>${b&&b.more?`<div class="more">${T(b.more)}</div>`:''}${b?`<div class="sum">${b.q?'الزبدة: ':''}${T(b.sum)}</div>`:''}<div id="qq"></div>
+ <div class="nav"><button id="pv" ${k?'':'disabled'}>السابق</button>${k<n-1?`<button id="nx" class="go">${k===n-2?'للامتحان':'اللقمة الجاية'}</button>`:'<button id="hm" class="go">كل المحاضرات</button>'}</div></div>`;
+ const c=$('.chips .on',app),cs=$('.chips',app);cs.scrollLeft+=c.getBoundingClientRect().left-cs.getBoundingClientRect().left-cs.clientWidth/2+22;
+ if(b){W[b.w]($('.play',app),b.a);if(b.q)ask($('#qq',app),b.q,`${l.id}-${k}`)}else exam($('.play',app),l);
+ $$('.chips button',app).forEach((x,i)=>x.onclick=()=>mv(i));$('#pv').onclick=()=>mv(k-1);const x=$('#nx');if(x)x.onclick=()=>{S.done[`${l.id}-${k}`]=1;mv(k+1)};const h=$('#hm');if(h)h.onclick=()=>{location.hash='home'}}
+function route(){const l=L.find(l=>'#'+l.id===location.hash);home.hidden=!!l;app.hidden=!l;if(l)lesson(l);else{app.innerHTML='';drawHome()}scrollTo(0,0)}
+function start(d){let o=d&&d.S;if(!valid(o))try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(valid(o))S=o;save();$('#hb').innerHTML=BAN;$('#ha').innerHTML=APE();addEventListener('hashchange',route);route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+
+$('#hf').innerHTML=FACE('happy');
+}
+</script></body></html>
