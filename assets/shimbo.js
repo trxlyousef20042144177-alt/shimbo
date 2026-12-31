@@ -1,12 +1,15 @@
 // Shared engine for the Shimbo lesson pages. A page calls SHIMBO({...}) with its lessons.
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // ---- math markup: ^{} _{} @f{}{} @r{} @n{k}{} @l{}
-function M(src){let i=0;const arg=()=>{i++;const r=go('}');i++;return r};
+// A' is A with a bar, (A+B)' is one bar over the whole sum; [..] groups without showing brackets
+const bars=s=>{if(!s.includes("'"))return s;let i=0;const go=end=>{let o='';while(i<s.length&&s[i]!==end){const c=s[i++];let a=c;if(c==='('||c==='['){const v=go(c==='('?')':']');i++;if(s[i]==="'"){i++;a='@b{'+v+'}'}else a=c==='('?'('+v+')':v}while(s[i]==="'"){i++;a='@b{'+a+'}'}o+=a}return o};return go()};
+function M(src){src=bars(src);let i=0;const arg=()=>{i++;const r=go('}');i++;return r};
  function go(end){let o='';while(i<src.length&&src[i]!==end){const c=src[i];
   if(c==='^'&&src[i+1]==='{'){i++;o+='<sup>'+arg()+'</sup>'}
   else if(c==='_'&&src[i+1]==='{'){i++;o+='<sub>'+arg()+'</sub>'}
   else if(c==='@'){const k=src[i+1];i+=2;
    if(k==='f'){const a=arg(),b=arg();o+=`<span class="fr"><span>${a}</span><span>${b}</span></span>`}
+   else if(k==='b')o+='<span class="ov">'+arg()+'</span>';
    else if(k==='r')o+='√<span class="rt">'+arg()+'</span>';
    else if(k==='n'){const a=arg();o+=`<sup>${a}</sup>√<span class="rt">${arg()}</span>`}
    else if(k==='l')o+=`<span class="li"><span>lim</span><small>${arg()}</small></span>`}
@@ -43,7 +46,7 @@ const bin=(n,w=8)=>(n&(2**w-1)).toString(2).padStart(w,'0');
 const bitrow=(s,o={})=>`<div class="bits ${o.sm?'sm':''}">${[...s].map((c,i)=>`<span class="${c==='1'?'b1':''} ${o.hi&&o.hi(i)?'hi':''}">${c}</span>`).join('')}</div>`;
 const bitbtns=s=>`<div class="bits">${[...s].map((c,i)=>`<button data-b="${i}" class="${c==='1'?'b1':''}" aria-label="البت ${i+1}: ${c}">${c}</button>`).join('')}</div>`;
 const flip=(s,i)=>s.slice(0,i)+(s[i]==='1'?'0':'1')+s.slice(i+1);
-const norm=v=>String(v).trim().toUpperCase().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[−–]/g,'-').replace(/\s+/g,'');
+const norm=v=>String(v).trim().toUpperCase().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[−–]/g,'-').replace(/[’‘`´]/g,"'").replace(/\s+/g,'');
 const tabs=(N,k)=>`<div class="row">${N.map((n,i)=>`<button data-k="${i}" class="${i===k?'on':''}" aria-pressed="${i===k}">${T(n)}</button>`).join('')}</div>`;
 // re-render, then give focus back to the control that was used
 const redo=(e,d,sel)=>{d();const x=$(sel,e);if(x)x.focus({preventScroll:true})};
