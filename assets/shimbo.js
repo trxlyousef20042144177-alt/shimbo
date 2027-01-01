@@ -82,7 +82,7 @@ function lesson(l){S.l=l.id;const B=l.bites,n=B.length+1,k=Math.max(0,Math.min(n
  <div class="play"></div>${b&&b.more?`<div class="more">${T(b.more)}</div>`:''}${b?`<div class="sum">${b.q?'الزبدة: ':''}${T(b.sum)}</div>`:''}<div id="qq"></div>
  <div class="nav"><button id="pv" ${k?'':'disabled'}>السابق</button>${k<n-1?`<button id="nx" class="go">${k===n-2?'للامتحان':'اللقمة الجاية'}</button>`:'<button id="hm" class="go">كل المحاضرات</button>'}</div></div>`;
  const c=$('.chips .on',app),cs=$('.chips',app);cs.scrollLeft+=c.getBoundingClientRect().left-cs.getBoundingClientRect().left-cs.clientWidth/2+22;
- if(b){W[b.w]($('.play',app),b.a);if(b.q)ask($('#qq',app),b.q,`${l.id}-${k}`)}else exam($('.play',app),l);
+ if(b){W[b.w]($('.play',app),b.a);if(b.q)ask($('#qq',app),b.q,`${l.id}-${k}`)}else exam($('.play',app),l);SAY.bite(app,b,T);
  $$('.chips button',app).forEach((x,i)=>x.onclick=()=>mv(i));$('#pv').onclick=()=>mv(k-1);const x=$('#nx');if(x)x.onclick=()=>{S.done[`${l.id}-${k}`]=1;mv(k+1)};const h=$('#hm');if(h)h.onclick=()=>{location.hash='home'}}
 function route(){const l=L.find(l=>'#'+l.id===location.hash);home.hidden=!!l;app.hidden=!l;if(l)lesson(l);else{app.innerHTML='';drawHome()}scrollTo(0,0)}
 const HERO=`<svg class="sc" viewBox="0 0 520 400" aria-hidden="true"><circle cx="280" cy="210" r="190" fill="#fff0a8" opacity=".55"/><path d="M0 400V330q80-40 170-14t190-10 160 10v84z" fill="#1f7a3d"/><path d="M0 60Q250 0 520 64v26Q250 28 0 88z" fill="#7a4a24" stroke="#2a1608" stroke-width="4"/>
